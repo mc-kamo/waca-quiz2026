@@ -1,0 +1,3273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WACA 2026 MASTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&family=Fredoka:wght@400;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* トレンドサイトをオマージュした優しく楽しいハッピーパレット */
+            --bg: #faf8f5;                 /* 温かみのあるほっこりアイボリーホワイト */
+            --surface: #ffffff;            /* もちっとした純白のカード */
+            --surface2: #f2ede7;           /* ナチュラルフレーバーな薄ベージュ */
+            --border: #e6ded6;             /* 主張しすぎない優しいニュアンスライン */
+            --accent: #3cb371;             /* 公式の緑をマイルドにしたハッピーミントグリーン */
+            --accent2: #66cdaa;            /* 軽やかなパステルセージ */
+            --accent3: #ffa07a;            /* 遊び心のあるライトサーモン */
+            --gold: #ffb830;               /* サイトのボタンをイメージした絶妙なマスタードイエロー */
+            --text: #3c332e;               /* 真っ黒を避けた、垢抜けダークブラウン */
+            --text2: #8a7e74;              /* 馴染みの良いカフェオレグレー */
+            --danger: #ff6b6b;             /* トマトレッド */
+            --success: #3cb371;
+            
+            /* フォントの役割分担：基本UIはRounded、読ませる文章はZen Maru（超読みやすい丸ゴシック） */
+            --sans: 'M PLUS Rounded 1c', sans-serif;
+            --read: 'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Hiragino Sans','Helvetica Neue',sans-serif;
+            --display: 'Fredoka', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: var(--sans);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            letter-spacing: 0.03em;
+        }
+
+        /* 優しい光のグラデーション */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 160, 122, 0.12), transparent 40%),
+                        radial-gradient(circle at 80% 80%, rgba(60, 179, 113, 0.1), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .screen {
+            display: none;
+            animation: popUp .4s cubic-bezier(.175, .885, .32, 1.275);
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes popUp {
+            from {
+                opacity: 0;
+                transform: scale(0.96) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* ぷっくり可愛いナビゲーションバー */
+        .nav-bar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 6px;
+            box-shadow: 0 4px 0 var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 12px 6px;
+            border: none;
+            border-radius: 18px;
+            background: transparent;
+            color: var(--text2);
+            font-size: .85rem; 
+            font-family: var(--sans);
+            font-weight: 800;  
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-btn span.icon {
+            font-size: 1.4rem;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* もちもち質感のカード */
+        .card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 16px;
+            position: relative;
+            box-shadow: 0 6px 0 var(--border);
+        }
+
+        .card-title {
+            font-family: var(--sans);
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .card-sub {
+            text-align: center;
+            color: var(--text2);
+            font-size: .9rem; 
+            font-weight: 700;
+            margin-bottom: 24px;
+            font-family: var(--read); 
+        }
+
+        .hero-logo {
+            text-align: center;
+            padding: 16px 0 8px;
+        }
+
+        .hero-logo .main-title {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 3.8rem;
+            line-height: 1;
+            color: var(--text);
+            letter-spacing: -1px;
+        }
+
+        .hero-logo .sub-title {
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: .95rem;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-top: 6px;
+        }
+
+        /* ポップなバッジ */
+        .best-score {
+            display: block;
+            width: fit-content;
+            margin: 8px auto 16px;
+            background: var(--accent3);
+            color: #fff;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-family: var(--display);
+            font-size: 1rem; 
+            font-weight: 700;
+            box-shadow: 0 3px 0 rgba(255,111,97,0.3);
+        }
+
+        /* ぷっくり押し型ボタン */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 900;
+            font-family: var(--sans);
+            transition: all 0.15s ease;
+            text-align: center;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: none !important;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--text);
+            box-shadow: 0 5px 0 #dca024;
+        }
+
+        .btn-ghost {
+            background: var(--surface);
+            color: var(--text2);
+            border: 2px solid var(--border);
+            box-shadow: 0 4px 0 var(--border);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-sm {
+            padding: 10px 18px;
+            width: auto;
+            font-size: .9rem;
+            margin: 4px;
+            display: inline-block;
+        }
+
+        .btn-danger-sm {
+            background: #fff;
+            color: var(--danger);
+            border: 2px solid var(--danger);
+            padding: 8px 16px;
+            width: auto;
+            font-size: .85rem;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 rgba(239,68,68,0.2);
+            transition: all 0.1s;
+        }
+        .btn-danger-sm:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        /* まあるい2カラムグリッド */
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .ch-btn {
+            background: var(--surface2);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 18px 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all .2s;
+            font-family: var(--sans);
+            box-shadow: inset 0 -2px 0 rgba(0,0,0,0.05);
+        }
+
+        .ch-btn .ch-label {
+            font-size: .95rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .ch-btn:hover {
+            transform: translateY(-2px);
+            background: #fff;
+            border-color: var(--border);
+            box-shadow: 0 4px 0 var(--border);
+        }
+
+        .ch-btn.selected {
+            background: var(--surface);
+            border-color: var(--accent);
+            box-shadow: 0 4px 0 var(--accent);
+        }
+
+        .ch-btn.selected .ch-label {
+            color: var(--accent);
+        }
+
+        /* クイズ画面のヘッダー */
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .timer-display {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .timer-display.warning {
+            color: var(--danger);
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            75% { transform: translateX(2px); }
+        }
+
+        .q-counter {
+            font-family: var(--display);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text2);
+        }
+
+        /* 可愛い進捗バー */
+        .progress-track {
+            height: 10px;
+            background: var(--surface2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 10px;
+            transition: width .4s cubic-bezier(.175, .885, .32, 1.1);
+        }
+
+        /* 問題ボックス */
+        .question-box {
+            font-family: var(--read);
+            font-size: .95rem;
+            line-height: 1.75;
+            font-weight: 500;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            position: relative;
+            box-shadow: 0 4px 0 var(--border);
+        }
+
+        /* コロンとした選択肢ボタン */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .opt-btn {
+            font-family: var(--read);
+            font-size: .95rem;
+            line-height: 1.5;
+            font-weight: 500;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 16px 20px;
+            cursor: pointer;
+            color: var(--text);
+            text-align: left;
+            transition: all .15s ease;
+            box-shadow: 0 4px 0 var(--border);
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: var(--accent2);
+            box-shadow: 0 6px 0 var(--border);
+        }
+
+        .opt-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .opt-btn:disabled {
+            cursor: default;
+        }
+
+        .opt-btn.correct {
+            border-color: var(--success)!important;
+            background: #eefbf3!important;
+            color: var(--success);
+            box-shadow: 0 4px 0 var(--success)!important;
+        }
+
+        .opt-btn.wrong {
+            border-color: var(--danger)!important;
+            background: #fff5f5!important;
+            color: var(--danger);
+            box-shadow: 0 4px 0 var(--danger)!important;
+        }
+
+        /* ほっこり解説ボックス */
+        .feedback-box {
+            margin-top: 18px;
+            border-radius: 24px;
+            padding: 20px;
+            display: none;
+            animation: feedIn .35s ease;
+        }
+
+        @keyframes feedIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-box.correct {
+            background: #eefbf3;
+            border: 2px solid var(--success);
+        }
+
+        .feedback-box.wrong {
+            background: #fff5f5;
+            border: 2px solid var(--danger);
+        }
+
+        .feedback-emoji {
+            font-size: 2.4rem;
+            text-align: center;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .feedback-title {
+            font-family: var(--display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .feedback-title.c { color: var(--success); }
+        .feedback-title.w { color: var(--danger); }
+
+        .feedback-answer, .feedback-formula {
+            font-family: var(--read);
+            margin-top: 10px;
+            font-size: .95rem;
+            color: var(--text);
+            line-height: 1.6;
+            padding: 12px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 14px;
+            font-weight: 500;
+        }
+
+        .feedback-formula {
+            background: var(--surface);
+            border-left: 4px solid var(--accent3);
+        }
+
+        .next-btn {
+            margin-top: 16px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 20px;
+            padding: 16px;
+            font-size: 1.15rem;
+            font-weight: 900;
+            font-family: var(--sans);
+            cursor: pointer;
+            width: 100%;
+            display: none;
+            border: none;
+            box-shadow: 0 5px 0 #2e8b57;
+        }
+
+        .stop-btn {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            color: var(--text2);
+            border-radius: 14px;
+            padding: 8px 16px;
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--border);
+        }
+
+        /* 結果画面のスコア */
+        .result-hero {
+            text-align: center;
+            padding: 16px 0;
+        }
+
+        .result-score {
+            font-family: var(--display);
+            font-size: 5.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .result-score.s { color: var(--gold); }
+        .result-score.a { color: var(--accent3); }
+        .result-score.b { color: var(--accent); }
+        .result-score.c { color: var(--text2); }
+
+        .rank-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 24px;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.6rem;
+            margin: 12px auto;
+        }
+
+        .rank-s { background: var(--gold); color: #fff; }
+        .rank-a { background: var(--accent3); color: #fff; }
+        .rank-b { background: var(--accent); color: #fff; }
+        .rank-c { background: var(--surface2); color: var(--text2); }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: var(--surface2);
+            border-radius: 18px;
+            padding: 14px 8px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-family: var(--display);
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .stat-label {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--text2);
+            margin-top: 4px;
+        }
+
+        .history-chart {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 0 var(--border);
+        }
+
+        .chart-title {
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--text2);
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chart-area {
+            position: relative;
+            height: 120px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            padding: 12px 16px;
+            box-shadow: 0 3px 0 var(--border);
+        }
+
+        .history-rank {
+            font-size: 1.4rem;
+            width: 32px;
+        }
+
+        .history-score {
+            font-family: var(--display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .history-date {
+            font-family: var(--read);
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--text2);
+            margin-left: auto;
+            text-align: right;
+            line-height: 1.4;
+        }
+
+        .history-mode {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--text2);
+        }
+
+        .weak-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .weak-count {
+            font-family: var(--display);
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--accent3);
+        }
+
+        .weak-item {
+            font-family: var(--read);
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 0 var(--border);
+        }
+
+        .weak-q {
+            font-size: .95rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .weak-ans {
+            font-size: .9rem;
+            color: var(--success);
+            font-weight: 900;
+        }
+
+        .weak-wrong-count {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--danger);
+            margin-top: 6px;
+        }
+
+        .flash {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 998;
+            opacity: 0;
+            transition: opacity .15s;
+        }
+        .flash.green { background: rgba(60, 179, 113, 0.12); }
+        .flash.red { background: rgba(255, 107, 107, 0.12); }
+        .flash.show { opacity: 1; }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        .badge {
+            font-size: .8rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .badge-purple { background: #eefbf3; color: var(--accent); }
+        .badge-pink { background: #fff5f5; color: var(--danger); }
+        .badge-teal { background: #fffaf0; color: var(--gold); }
+
+        .section-h {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-h::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+            border-radius: 2px;
+        }
+
+        .confetti-wrap {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <div class="flash" id="flash"></div>
+    <div class="confetti-wrap" id="confettiWrap"></div>
+    
+    <div class="app">
+        <nav class="nav-bar" id="appNavBar">
+            <button class="nav-btn active" id="nav-home" onclick="showScreen('home')"><span class="icon">🏠</span>ホーム</button>
+            <button class="nav-btn" id="nav-practice" onclick="showScreen('practice')"><span class="icon">📚</span>練習</button>
+            <button class="nav-btn" id="nav-weak" onclick="showScreen('weak')"><span class="icon">🎯</span>苦手</button>
+            <button class="nav-btn" id="nav-history" onclick="showScreen('history')"><span class="icon">📊</span>履歴</button>
+        </nav>
+
+        <div class="screen active" id="screen-home">
+            <div class="hero-logo">
+                <div class="main-title">WACA</div>
+                <div class="main-title" style="font-size:2.2rem; margin-top:2px; font-weight: 600;">2026 MASTER</div>
+                <div class="sub-title">WEB ANALYTICS QUIZ</div>
+            </div>
+            <div id="best-score-area" style="text-align:center; margin:4px 0 12px;"></div>
+            
+            <div class="card">
+                <div class="card-title">模擬試験にトライ！</div>
+                <div class="card-sub" style="margin-bottom:12px;">60問 / 60分 ランダム出題</div>
+                <div class="badge-row" style="justify-content:center">
+                    <span class="badge badge-purple">全範囲ミックス</span>
+                    <span class="badge badge-pink">タイマーあり</span>
+                    <span class="badge badge-teal">履歴に残るよ</span>
+                </div>
+                <button class="btn btn-primary" onclick="startExam()" style="margin-top:16px;">🔥 模擬試験スタート</button>
+            </div>
+            
+            <div id="weak-quick-card" class="card" style="display:none">
+                <div class="card-title">苦手を克服！</div>
+                <div class="card-sub" id="weak-quick-sub"></div>
+                <button class="btn" style="background: var(--accent3); color:#fff; box-shadow: 0 5px 0 #e08560;" onclick="startWeakPractice()">🎯 苦手問題だけ練習</button>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-practice">
+            <div class="card">
+                <div class="card-title">章別練習ルーム</div>
+                <div class="card-sub" style="margin-bottom:16px;">一問ごとに正解と詳しい解説をチェック！</div>
+                
+                <div class="section-h">章をえらぶ</div>
+                <div class="chapter-grid" id="practiceChapterGrid"></div>
+                <div style="display:flex; gap:8px; margin-top:4px;">
+                    <button class="btn btn-ghost btn-sm" onclick="selectAllChapters()">ぜんぶ選ぶ</button>
+                    <button class="btn btn-ghost btn-sm" onclick="clearChapters()">リセット</button>
+                </div>
+                
+                <div class="section-h" style="margin-top:20px;">問題数を決める</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+                    <button class="btn btn-ghost btn-sm" onclick="setPracticeCount(10)" id="cnt-10">10問</button>
+                    <button class="btn btn-ghost btn-sm" onclick="setPracticeCount(20)" id="cnt-20">20問</button>
+                    <button class="btn btn-ghost btn-sm" onclick="setPracticeCount(30)" id="cnt-30">30問</button>
+                    <button class="btn btn-ghost btn-sm" onclick="setPracticeCount(60)" id="cnt-60">60問(全)</button>
+                </div>
+                <button class="btn btn-primary" onclick="startChapterPracticeFromScreen()">▶ 練習をスタート！</button>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-quiz">
+            <div class="quiz-header">
+                <button class="stop-btn" onclick="stopQuiz()">✕ やめる</button>
+                <div class="q-counter" id="qCounter">1 / 60</div>
+                <div class="timer-display" id="timerDisplay">60:00</div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+            <div class="question-box" id="questionBox"></div>
+            <div class="options" id="optionsArea"></div>
+            
+            <div class="feedback-box" id="feedbackBox">
+                <span class="feedback-emoji" id="feedbackEmoji"></span>
+                <div class="feedback-title" id="feedbackTitle"></div>
+                <div class="feedback-answer" id="feedbackAnswer"></div>
+                
+                <details id="feedbackAccordion" style="margin-top: 12px; outline: none;">
+                    <summary style="font-weight: 700; color: var(--accent); cursor: pointer; padding: 8px 0; user-select: none; outline: none;">
+                        💡 くわしい解説を見る
+                    </summary>
+                    <div class="feedback-formula" id="feedbackFormula" style="margin-top: 8px; display: block;"></div>
+                </details>
+            </div>
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">つぎへすすむ ❯</button>
+        </div>
+
+        <div class="screen" id="screen-result">
+            <div class="card">
+                <div class="result-hero">
+                    <div style="font-family:var(--display); font-size:1.1rem; font-weight:700; color:var(--text2); letter-spacing:2px; margin-bottom:4px;">SCORE REPORT</div>
+                    <div class="result-score" id="resultScore"></div>
+                    <div id="rankBadge" style="margin:8px 0;"></div>
+                    <div style="font-size:.95rem; font-weight:700; color:var(--text2)" id="resultComment"></div>
+                </div>
+                <div class="result-stats">
+                    <div class="stat-card"><div class="stat-val" id="statCorrect">—</div><div class="stat-label">正解数</div></div>
+                    <div class="stat-card"><div class="stat-val" id="statWrong">—</div><div class="stat-label" style="color:var(--danger)">まちがい</div></div>
+                    <div class="stat-card"><div class="stat-val" id="statTime">—</div><div class="stat-label">タイム</div></div>
+                </div>
+                <div id="chapterChartWrap" style="display:none">
+                    <div class="section-h">章別の正答率</div>
+                    <canvas id="chapterChart" height="160"></canvas>
+                </div>
+                <div style="margin-top:20px; display:flex; flex-direction:column; gap:8px;">
+                    <button class="btn btn-primary" id="retryWeakBtn" style="display:none" onclick="startWeakPractice()">🎯 まちがえた問題を復習する</button>
+                    <button class="btn btn-ghost" onclick="showScreen('home')">ホームへもどる</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-weak">
+            <div class="card">
+                <div class="weak-header">
+                    <div>
+                        <div class="card-title" style="text-align:left; font-size:1.5rem; display:block;">苦手コレクション</div>
+                        <div style="font-size:.85rem; color:var(--text2); font-weight:700;">ミスした問題をあつめて自動で記録！</div>
+                    </div>
+                    <div class="weak-count" id="weakTotalCount">0問</div>
+                </div>
+                <div style="display:flex; gap:8px; margin-bottom:16px;">
+                    <button class="btn btn-primary btn-sm" style="flex:1; padding:12px; margin:0;" onclick="startWeakPractice()">🎯 苦手だけ特訓する</button>
+                    <button class="btn-danger-sm" onclick="clearWeak()">リセット</button>
+                </div>
+                <div id="weakList"></div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-history">
+            <div class="card">
+                <div class="card-title">がんばった履歴</div>
+                <div class="history-chart">
+                    <div class="chart-title">
+                        <span>直近10回のグラフ</span>
+                        <button class="btn-danger-sm" onclick="clearHistory()" style="font-size:.75rem; padding:4px 10px;">クリア</button>
+                    </div>
+                    <div class="chart-area" id="chartArea">
+                        <canvas id="historyCanvas"></canvas>
+                    </div>
+                </div>
+                <div class="section-h">これまでの記録</div>
+                <div class="history-list" id="historyList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CHAPTERS = [
+            {id:1, label:'第1章', name:'ウェブ解析と基本指標'},
+            {id:2, label:'第2章', name:'事業戦略とマーケティング'},
+            {id:3, label:'第3章', name:'デジタル化戦略と計画立案'},
+            {id:4, label:'第4章', name:'ウェブ解析の設計'},
+            {id:5, label:'第5章', name:'インプレッションの解析'},
+            {id:6, label:'第6章', name:'エンゲージメントと間接効果'},
+            {id:7, label:'第7章', name:'オウンドメディアの解析と改善'},
+            {id:8, label:'第8章', name:'レポーティング'},
+        ];
+
+    const quizData = [
+    //1章
+    {
+        ch: 1,
+        q: "ウェブサイトを訪問したユーザーが、閲覧したページからサイト外へ移動したり、ブラウザを閉じたりする行動について、もっとも適切な説明を選びなさい。",
+        a: [
+        "どのページから離れても直帰である",
+        "直帰は離脱の一種である",
+        "離脱は必ず直帰として計測される",
+        "2ページ以上見て離れるのは直帰である"
+        ],
+        correct: 1,
+        formula: "直帰は、ユーザーがサイトに訪問して最初の1ページだけを見て離脱することです。一方、離脱はユーザーがサイト内の任意のページを見て離れる行動全般を指すため、直帰は離脱という大きな括りの中に含まれる行動となります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1, 4. 直帰は最初の1ページのみで離脱した場合を指すため、不適切です。<br>・3. 2ページ以上閲覧したあとの離脱は直帰ではないため、不適切です。"
+    },
+    {
+        ch: 1,
+        q: "アクセスログに記録されるIPアドレスからわかる情報として、もっとも適切なものを選びなさい。",
+        a: [
+        "訪問したユーザーの氏名",
+        "訪問したユーザーの個人PC",
+        "どの接続ポイントからの訪問か",
+        "閲覧したすべてのページ履歴"
+        ],
+        correct: 2,
+        formula: "IPアドレスは、インターネットに接続する際に割り当てられる識別子であり、どの接続ポイントから訪問しているかがわかります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. IPアドレスだけでは氏名などの個人情報を特定することはできません。<br>・2. 複数の端末で1つのIPアドレスを共有している場合も多いため、特定のPCを識別することは困難です。<br>・4. IPアドレスは接続元情報であり、ページ閲覧履歴そのものを記録するものではありません。"
+    },
+    {
+        ch: 1,
+        q: "生成AIが、事実とは異なる情報をそれらしく生成してしまう現象について、もっとも適切なものを選びなさい。",
+        a: [
+        "この現象は常に生成AIが意図的に生成している",
+        "この現象は幻覚（ハルシネーション）と呼ばれる",
+        "この現象は学習データが少ない場合にのみ起こる",
+        "この現象の情報をユーザーが正しいと思って使用してしまうことを防ぐことはできない"
+        ],
+        correct: 1,
+        formula: "生成AIは学習データに基づいた推論を行うため、ときに誤った情報を生成する可能性があります。誤った情報を生成することを幻覚（ハルシネーション）と呼びます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 幻覚はAIが言語的にもっともらしい表現を予測した結果であり、必ずしも悪意や意図があるわけではありません。<br>・3. 膨大なデータを学習していても幻覚は発生する可能性があります。<br>・4. 出力された情報を一次ソースで確認するなどの対策で、幻覚による影響を防ぐことが可能です。"
+    },
+    {
+        ch: 1,
+        q: "2023年10月から景品表示法で規制対象となったステルスマーケティング（ステマ）で規制の対象となるものについて、もっとも適切なものを選びなさい。",
+        a: [
+        "広告依頼を受けたインフルエンサー",
+        "広告主である事業者",
+        "アフィリエイト・サービス・プロバイダー",
+        "一般消費者"
+        ],
+        correct: 1,
+        formula: "ステマ規制の対象となるのは、商品・サービスを供給する事業者（広告主）です。企業から広告・宣伝の依頼を受けたインフルエンサーなどの第三者は、原則として規制の対象とはなりません。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. インフルエンサーは原則としてステマ規制の直接の対象ではないため、不適切です。ただし、インフルエンサーが、広告主と共同で商品などを供給しているという例外的な場合には、そのインフルエンサーも規制の対象となります。<br>・3., 4. アフィリエイト・サービス・プロバイダー（ASP）や一般消費者は、ステマ規制の対象ではありません。"
+    },
+    {
+        ch: 1,
+        q: "あるユーザーは、物心がついて頃からインターネットが普及しており、情報源は動画が中心で、社会問題への関心が高く、自分の意見をSNSで発信することも多いです。このユーザーが属する世代として、もっとも適切なものを選びなさい。",
+        a: [
+        "ジェネレーションX",
+        "ミレニアル世代",
+        "ジェネレーションZ",
+        "バブル世代"
+        ],
+        correct: 2,
+        formula: "ジェネレーションZ（Z世代）は、情報源がSNSやインターネットの動画中心で、社会問題への関心が強く、情報発信能力が高いという特徴があります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. ジェネレーションXは、情報源がテレビ中心の世代です。<br>・2. ミレニアル世代は、ジェネレーションYとも呼ばれます。情報源はインターネットが中心ですが、手間がかからず短時間でできることを好みます。<br>・4. バブル世代とはバブル景気の頃（1986年12月〜1991年2月）に就職活動を行い、入社した世代を指します。"
+    },
+    {
+        ch: 1,
+        q: "ある企業の担当者が、自社の商談率、受注率などの事業プロセスに関するデータを分析しています。この活動は、ウェブ解析の3つの範囲のうち、主にどれに分類されるか、もっとも適切なものを選びなさい。",
+        a: [
+        "ビジネス解析",
+        "マーケティング解析",
+        "アクセス解析",
+        "システム解析"
+        ],
+        correct: 0,
+        formula: "ビジネス解析は、商談率や受注率、市場や競合他社に関する調査データなどの分析を範囲とします。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. マーケティング解析は、ソーシャルメディアや検索トレンドなど、アクセス解析以外のデータによる解析を指します。<br>・3. アクセス解析は、自社で運営するウェブサイトやアプリから得られるデータの解析を指します。<br>・4. システム解析は、ウェブ解析の3つの範囲に含まれません。"
+    },
+    {
+        ch: 1,
+        q: "ある企業が「年間売上10%向上」というKGIを設定しました。このKGIを達成するための中間目標（KPI）の例として、もっとも適切なものを選びなさい。",
+        a: [
+        "競合他社の売上を調査する",
+        "月間の新規ユーザーを1万人獲得する",
+        "新しいロゴをデザインする",
+        "来年の経営戦略を立てる"
+        ],
+        correct: 1,
+        formula: "KPIは、KGIを達成するための中間目標であり、プロセスの進捗を測る定量的な指標です。「月間の新規ユーザーを1万人獲得する」は、売上向上につながる具体的な中間指標といえます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. KGI達成のための調査活動であり、中間目標（KPI）ではありません。<br>・3., 4. 売上向上に直接結びつく定量的な中間指標とはいえません。"
+    },
+    {
+        ch: 1,
+        q: "あるウェブ担当者が、広告バナーのデザインを変更する施策を実行しました。その後、アクセス解析ツールでクリック率の変化を確認しています。この行動は、PDCAサイクルのどの段階に該当するか、もっとも適切なものを選びなさい。",
+        a: [
+        "Plan（計画）",
+        "Do（実行）",
+        "Check（評価）",
+        "Action（改善）"
+        ],
+        correct: 2,
+        formula: "PDCAサイクルのCheck（評価）は、実行した施策の成果をアクセス解析ツールなどを用いて可視化する段階です。設問のケースは効果検証に該当します。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. Planは、目標やKPIを設定する段階です。<br>・2. Doは、施策を実施する段階です。<br>・4. Actionは、評価結果に基づき、さらなる改善策を考える段階です。"
+    },
+    {
+        ch: 1,
+        q: "ウェブサイトのアクセスデータについて、「Organic Searchで流入したユーザー」や「特定のキャンペーン経由のユーザー」といった、ユーザーの行動に基づいた条件でデータを絞り込む機能として、もっとも適切なものを選びなさい。",
+        a: [
+        "フィルタ",
+        "ディメンション",
+        "メトリクス",
+        "セグメント"
+        ],
+        correct: 3,
+        formula: "セグメントは、データとして記録されたユーザーの行動を、特定の条件で絞り込む機能です。「Organic Searchで流入したユーザー」といった条件での絞り込みはセグメントに該当します。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. フィルタは、特定の条件に合致するデータを含めたり除外したりして集計するための絞り込み機能です。<br>・2. ディメンションは、データを分類するための項目で、「〇〇という項目ごとに▲▲の指標を見たい」という場合の「〇〇という項目」です。<br>・3. メトリクスは、データの指標のことで、「〇〇という項目ごとに▲▲の指標を見たい」という場合の「▲▲の指標」です。"
+    },
+    {
+        ch: 1,
+        q: "外部の制作会社に委託して自社のウェブサイトを構築した場合のウェブサイト上のコンテンツ（文章や画像など）の著作権の取り扱いとして、もっとも適切なものを選びなさい。",
+        a: [
+        "納品された時点で、著作権は自動的に発注者である自社に移転する",
+        "制作会社が著作権を持つため、発注者はコンテンツを自由に変更できない",
+        "著作権の譲渡を受ける契約をしなければ、アップロードはできない",
+        "オープンソースの素材は、著作権を考慮せず自由に利用できる"
+        ],
+        correct: 1,
+        formula: "外部の制作会社に委託して作成された著作物の著作権は、契約で譲渡を明記しない限り制作会社に帰属します。発注者は契約で許諾された範囲内で利用できますが、自由に改変できるわけではありません。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 「自動的に移転する」という点が不適切です。著作権の移転には契約が必要です。<br>・3. 譲渡契約がなくても、著作権者から利用許諾を受けていればアップロードは可能です。<br>・4. オープンソースのソフトウェアやコンテンツにも著作権があり、利用条件（ライセンス）を守る必要があります。"
+    },
+    {
+        ch: 1,
+        q: "ある広告キャンペーンの広告費に20万円を投下し、その広告経由の売上が80万円でした。この結果から導かれる広告の費用対効果に関する記述として、もっとも適切なものを選びなさい。",
+        a: [
+        "ROASは300%である",
+        "ROIは400%である",
+        "ROASは売上をコンバージョン数で割ることで算出できる",
+        "ROASは広告費に対して得られた売上の割合を示す指標である"
+        ],
+        correct: 3,
+        formula: "ROAS（Return On Advertising Spend）は広告の費用対効果を示す指標で、広告費に対して得られた売上金額の割合を意味します。計算式は「売上 ÷ 広告費 × 100」です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. ROASは400%です。<br>・2. ROI（Return On Investment）は「利益 ÷ 費用 × 100」もしくは「(売上 − 費用) ÷ 費用 × 100」で算出します。設問では広告費以外の費用について触れられていないため、広告費のみを費用として扱い、(80万円 − 20万円) ÷ 20万円 × 100 ＝ 300%になります。<br>・3. ROASは売上を広告費で割って算出します。"
+    },
+    {
+        ch: 1,
+        q: "ある健康食品の広告主が、提携するアフィリエイトサイト上で「飲むだけで痩せる」といった虚偽の表示が行われているのを発見しました。この場合の景品表示法における法的な責任に関する記述として、もっとも適切なものを選びなさい。",
+        a: [
+        "アフィリエイト報酬を支払っている広告主側が、責任を問われる",
+        "アフィリエイトサイト運営者のみが、景品表示法の責任を問われる",
+        "広告主は、自社サイトの表示ではないため責任を問われない",
+        "ASPがサイトを仲介しているため、ASPのみが責任を問われる"
+        ],
+        correct: 0,
+        formula: "広告主はアフィリエイトサイトの表示内容の決定に関与している、もしくは決定を委ねている事業者と見なされるため、アフィリエイトサイト上で虚偽の表示が掲載された場合、景品表示法の措置を受けるべき事業者に該当します。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. アフィリエイトサイト運営者は原則として景品表示法上の事業者には該当しません。<br>・3. アフィリエイトサイト上の表示であっても広告主が責任を問われます。<br>・4. ASPではなく広告主が責任を問われます。"
+    },
+    {
+        ch: 1,
+        q: "ある検索広告を月間80万円の費用をかけて運用した結果、200件の資料請求（コンバージョン）を獲得しました。このときの顧客獲得単価（CPA）として、もっとも適切なものを選びなさい。",
+        a: [
+        "400円",
+        "4,000円",
+        "5,000円",
+        "40,000円"
+        ],
+        correct: 1,
+        formula: "CPA（顧客獲得単価）は「広告費 ÷ コンバージョン数」で算出されます。<br>計算式：800,000円 ÷ 200件 ＝ 4,000円<br><br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 1,
+        q: "あるウェブサイトの特定月のセッション数が5,000回で、そのうち最初の1ページだけを閲覧してサイトを離れたセッション数が800回でした。このときのサイト全体の直帰率として、もっとも適切なものを選びなさい。なお、ここでの直帰率とはGoogleアナリティクスの直帰率ではありません。",
+        a: [
+        "1.6%",
+        "6.25%",
+        "16%",
+        "62.5%"
+        ],
+        correct: 2,
+        formula: "サイト全体の直帰率は「直帰数 ÷ セッション数 × 100」で算出されます。<br>計算式：800回 ÷ 5,000回 × 100 ＝ 16%<br><br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 1,
+        q: "あるECサイトが、SNS広告に50万円の費用を投下したところ、その広告を経由した売上が350万円に達しました。このときの広告費用対効果（ROAS）として、もっとも適切なものを選びなさい。",
+        a: [
+        "14.2%",
+        "70%",
+        "142%",
+        "700%"
+        ],
+        correct: 3,
+        formula: "ROASは「売上 ÷ 広告費 × 100」で算出されます。<br>計算式：3,500,000円 ÷ 500,000円 × 100 ＝ 700%<br><br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 1,
+        q: "ある事業で、広告費として100万円を投資し、500万円の売上を得ました。このときの投資利益率（ROI）として、もっとも適切なものを選びなさい。",
+        a: [
+        "25%",
+        "20%",
+        "400%",
+        "500%"
+        ],
+        correct: 2,
+        formula: "ROIは「利益 ÷ 費用 × 100」または「(売上 − 費用) ÷ 費用 × 100」で算出されます。<br>設問の場合の費用は広告費の100万円です。<br>計算式：(500万円 − 100万円) ÷ 100万円 × 100 ＝ 400%<br><br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 1,
+        q: "あるアパレルECサイトでは、インフルエンサーマーケティングを強化した結果、サイトへのセッション数が前月比で50%増加し、新規ユーザー率も大幅に向上しました。しかし、サイト全体のコンバージョン率（購入率）は2%から1%に低下し、平均セッション継続時間も3分から1分30秒になりました。この状況から読み取れる課題と、次に行うべきウェブ解析士の分析アプローチとして、もっとも適切なものを選びなさい。",
+        a: [
+        "セッション数が増加しているのでマーケティング施策は成功しており、分析は不要である",
+        "流入したユーザーの期待とサイトのコンテンツに乖離がある可能性が高く、ランディングページや参照元別の直帰率を分析すべきである",
+        "インフルエンサーの質に問題があるためすぐに契約を解除し、別のインフルエンサーを探すべきである",
+        "コンバージョン率が低下したのは、サイトのデザインに問題がある証拠であり、直ちに全面リニューアルを提案すべきである"
+        ],
+        correct: 1,
+        formula: "セッション数は増えたものの、滞在時間が短縮しコンバージョン率が低下していることから、集客したユーザーの質とサイトコンテンツのマッチングに問題がある可能性があります。ユーザーの期待に応えられていない、あるいはサイトの動線に課題がある可能性を検証するために、参照元（どのインフルエンサー経由か）やランディングページごとのユーザー行動（直帰率など）を詳細に分析することが、データに基づいた次のアクションにつながります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. コンバージョン率や滞在時間といった重要な指標が悪化しているため、「成功」と断定し分析を不要とするのは不適切です。<br>・3. データ分析を行う前に「インフルエンサーの質」と結論付けるのは早計です。どのインフルエンサーからの流入で数値が悪化しているのかを特定するのが先決です。<br>・4. 分析によって具体的な問題箇所を特定する前に「全面リニューアル」を提案するのは、データに基づいた意思決定とはいえず、非効率的です。"
+    },
+    {
+        ch: 1,
+        q: "ある化粧品会社が、新商品のプロモーションとして美容系インフルエンサーに商品を無償で提供し、SNSでの使用感の投稿を依頼しました。その際、インフルエンサーの投稿には「#PR」などの広告である旨の表記がありませんでした。さらに、投稿内容には「この美容液で長年のシミが消えました」といった、医薬品的な効能効果を暗示する表現が含まれていました。この一連の行為によって、抵触する可能性がもっとも高い法律の組み合わせを選びなさい。",
+        a: [
+        "不正アクセス禁止法と特定商取引法",
+        "景品表示法（ステルスマーケティング規制）と薬機法",
+        "著作権法と不正競争防止法",
+        "個人情報保護法と景品表示法（優良誤認表示）"
+        ],
+        correct: 1,
+        formula: "広告であるにもかかわらず、広告であることを隠す行為は景品表示法違反（ステルスマーケティング）に該当します。また、医薬品として承認されていない化粧品で「シミが消える」といった医薬品的な効能効果をうたうことは、薬機法に抵触する可能性が非常に高いです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 不正アクセスや特定商取引法で禁止されている悪質な勧誘行為には該当しないため、不適切です。<br>・3. 他者の著作物を侵害したり、不正競争防止法で禁止されている他社の商品や営業と混同させたりする行為ではないため、不適切です。<br>・4. 個人情報の取り扱いには該当せず、また商品の品質を偽る優良誤認表示とは論点が異なるため、不適切です（優良誤認に該当する可能性がありますが、より直接的に抵触するのはステルスマーケティング規制と薬機法です）。"
+    },
+    {
+        ch: 1,
+        q: "ある企業が、主にジェネレーションXをターゲットとした健康器具のオンライン販売を開始しました。ターゲット層はテレビ通販に馴染みがあるものの、SNSの利用率は低く、情報収集は主にテレビや新聞に依存しています。ウェブ解析士として、この事業のKGI「年間売上 5,000万円」を達成するために、デジタルマーケティングの初期戦略として提案すべきアプローチとして、もっとも適切なものを選びなさい。",
+        a: [
+        "若年層に人気の動画プラットフォームでインフルエンサーを起用し、商品の認知度を最大化する戦略を提案する",
+        "ターゲットの情報接触行動を考慮し、テレビCMと連動させた検索広告や、わかりやすいランディングページの最適化から着手することを提案する",
+        "ターゲットのITリテラシーを考慮し、デジタルマーケティングは非効率なため、テレビ通販と新聞広告のみに集中するよう提案する",
+        "最新のトレンドである生成AIを活用した対話型コマースの導入を最優先事項として提案する"
+        ],
+        correct: 1,
+        formula: "ジェネレーションXは情報源がテレビ中心で、インターネットもPCを中心にお互い利用する世代です。この世代は、テレビで見た商品を自ら検索する行動が想定されます。そのため、オフライン広告（テレビCM）とオンライン施策（検索広告、ランディングページ）を連動させ、オンライン上での受け皿を整備することが、ターゲットの行動様式に合ったアプローチとなります。ウェブ解析士としては、データに基づき、ターゲットに合わせたチャネル設計を提案する役割が求められます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. ターゲット層（ジェネレーションX）が利用しないプラットフォームでの施策であり、非効率的です。<br>・3. デジタルシフトの機会を完全に放棄する提案であり、ウェブ解析士としての役割を果たしていません。<br>・4. ターゲット層のITスキルや行動様式を無視した提案であり、初期戦略としては現実的ではありません。"
+    },
+    {
+        ch: 1,
+        q: "ある企業のECサイトで、特定の商品ページの直帰率が80%と高いことが判明しました。ウェブ解析士であるあなたは、この課題の解決に生成AIを活用することにしました。課題発見から施策立案、効果検証に至るプロセスの中で、生成AIの能力を活かしつつ、最終的に人間の専門性（ウェブ解析士の判断）がもっとも重要となる段階はどれか、もっとも適切なものを選びなさい。",
+        a: [
+        "Google アナリティクスの膨大なログデータから、当該ページのアクセス傾向（参照元、デバイス、時間帯など）を要約・可視化させる段階",
+        "要約されたデータと競合サイトの事例に基づき、「考えられる直帰率の高い原因」の仮説を複数リストアップさせる段階",
+        "リストアップされた仮説の中から、事業目標やユーザー体験、実装コストを総合的に考慮し、実行すべき改善策を最終決定する段階",
+        "決定した施策を実行したあと、その結果データを生成AIに入力し、施策が成功したか失敗したかを自動で判定させる段階"
+        ],
+        correct: 2,
+        formula: "生成AIは、データ処理やパターン抽出、仮説の提案を得意としますが、ビジネスの文脈（コンテキスト）の解釈や、複数の要因を考慮したうえでの最終的な意思決定は、人間の専門領域です。どの仮説がもっとも事業貢献度が高いか、どの施策を優先すべきかを判断する場面では、ウェブ解析士の経験やビジネス理解に基づいた戦略的な判断が不可欠となります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 膨大なデータの要約や可視化は、生成AIが得意とする領域です。<br>・2. パターンから考えられる原因を網羅的にリストアップする作業も生成AIの得意分野です。<br>・4. 結果データからの成否判定は生成AIでも可能で、人間の専門性がもっとも重要となる段階ではありません。"
+    },
+
+    //2章
+    {
+        ch: 2,
+        q: "企業の戦略階層において、ウェブ解析士が行うウェブマーケティング施策の位置付けとして、もっとも適切なものを選びなさい。",
+        a: [
+            "事業戦略を実行するための機能戦略である",
+            "事業の競争優位性を築く事業戦略である",
+            "企業の方向性を決める全社戦略である",
+            "どの戦略階層にも属さない独立した施策である"
+        ],
+        correct: 0,
+        formula: "事業戦略を実行可能にするための具体的な実行計画が機能戦略であり、ウェブマーケティング施策もこの機能戦略の一部に該当します。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. 事業戦略は、個別の事業において競合にどう打ち勝つかを定める戦略です。<br>・3. 全社戦略は、どの事業領域で戦うかといった企業全体の大きな方向性を決定するものです。<br>・4. ウェブマーケティング施策は、必ず上位の事業戦略や全社戦略と一貫している必要があり、独立して存在するものではありません。"
+    },
+    {
+        ch: 2,
+        q: "3C 分析は顧客、競合、自社の3つの要素を分析するフレームワークです。分析を進める一般的な順番として、もっとも適切なものを選びなさい。",
+        a: [
+            "自社 → 競合 → 顧客の順で分析する",
+            "競合 → 自社 → 顧客の順で分析する",
+            "顧客 → 競合 → 自社の順で分析する",
+            "分析の順番に特に決まりはない"
+        ],
+        correct: 2,
+        formula: "3C 分析は、まず顧客を理解し、次に競合の動向を把握したうえで、自社の立ち位置を分析するという「顧客 → 競合 → 自社」の順番で行うのが一般的です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1.、2. 自社や競合から分析を始めると、顧客のニーズから離れた分析になるおそれがあり、事業が成功するための鍵（KSF）を見誤る可能性があります。<br>・4. 顧客視点から分析を進めることで、客観地で精度の高い分析が可能になるため、一般的には「顧客 → 競合 → 自社」の順で進めることが推奨されます。"
+    },
+    {
+        ch: 2,
+        q: "ウェブサイトの「使いやすさ」に関するユーザビリティとアクセシビリティの関係性について、もっとも適切なものを選びなさい。",
+        a: [
+            "ユーザビリティはアクセシビリティの一部である",
+            "アクセシビリティはユーザビリティの一部である",
+            "ユーザビリティとアクセシビリティは同じ意味である",
+            "両者はまったく関係のない概念である"
+        ],
+        correct: 0,
+        formula: "アクセシビリティは障害の有無や年齢にかかわらず、さまざまなユーザーが対象であるのに対し、ユーザビリティは特定のユーザーが対象であり、アクセシビリティという大きな括りの中にユーザビリティが含まれる関係性です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. 逆の関係性です。アクセシビリティが確保されたうえで、特定のユーザーにとっての使いやすさであるユーザビリティが成り立ちます。<br>・3. 似た言葉ですが、対象とするユーザーの範囲が異なるため、同じ意味ではありません。アクセシビリティは「利用できるか」、ユーザビリティは「快適に使えるか」という質の側面も持ちます。<br>・4. 両者は密接に関連しており、「使いやすさ」という共通の目標を持つ概念です。"
+    },
+    {
+        ch: 2,
+        q: "VRIO 分析における「模倣困難性」の状態として、もっとも適切なものを選びなさい。",
+        a: [
+            "市場の機会を活かせる価値がある状態",
+            "模倣に多大な時間やコストがかかる状態",
+            "競合他社がほとんど保有していない状態",
+            "資源を活かす組織体制が整っている状態"
+        ],
+        correct: 1,
+        formula: "模倣困難性（Imitability）とは、競合他社がその経営資源を模倣しようとする場合に、時間的・金銭的に大きなコストがかかるかどうかを問うものです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 「市場の機会を活かせる価値がある状態」は「経済価値（Value）」の説明です。<br>・3. 「競合他社がほとんど保有していない状態」は「希少性（Rarity）」の説明です。<br>・4. 「資源を活かす組織体制が整っている状態」は「組織（Organization）」の説明です。"
+    },
+    {
+        ch: 2,
+        q: "あるアパレル企業が、国内で人気の既存商品を、新たに海外市場へ展開することを決定しました。この企業の成長戦略として、もっとも適切なものを選びなさい。",
+        a: [
+            "市場浸透戦略",
+            "新製品開発戦略",
+            "新市場開拓戦略",
+            "多角化戦略"
+        ],
+        correct: 2,
+        formula: "アンゾフの成長マトリクスにおいて、「既存製品」を「新規市場（例：海外市場）」に展開する戦略は、新市場開拓戦略に分類されます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 市場浸透戦略は、既存市場で既存製品のシェアを拡大する戦略です。<br>・2. 新製品開発戦略は、既存市場に新規製品を投入する戦略です。<br>・4. 多角化戦略は、新規市場に新規製品で参入する戦略です。"
+    },
+    {
+        ch: 2,
+        q: "クロス SWOT 分析において、自社の「高い技術力」と「市場の拡大」を活かす戦略として、もっとも適切なものを選びなさい。",
+        a: [
+            "積極化戦略（SO 戦略）",
+            "差別化戦略（ST 戦略）",
+            "段階的戦略（WO 戦略）",
+            "撤退戦略（WT 戦略）"
+        ],
+        correct: 0,
+        formula: "「高い技術力」は自社が競合に対して差別化できている独自の長所なので「強み（Strengths）」に該当します。「市場の拡大」は自社にとって追い風となる市場の変化なので「機会（Opportunities）」に該当します。クロス SWOT 分析において、自社の「強み（Strengths）」を活かして、外部の「機会（Opportunities）」を活かす戦略は、積極化戦略（SO 戦略）と呼ばれます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. 差別化戦略（ST 戦略）は、強み（Strengths）を活かして外部の脅威（Threats）を回避する戦略です。<br>・3. 段階的戦略（WO 戦略）は、機会（Opportunities）を活かすために弱み（Weaknesses）を克服する戦略です。<br>・4. 撤退戦略（WT 戦略）は、弱み（Weaknesses）と脅威（Threats）による影響を最小限にする戦略です。"
+    },
+    {
+        ch: 2,
+        q: "あるサービスを一度は検討したものの、価格や機能に不満があり、最終的に利用しないと決めた顧客がいます。非顧客層3グループの分類において、この顧客が該当する層として、もっとも適切なものを選びなさい。",
+        a: [
+            "消極的な買い手",
+            "利用しないと決めた買い手",
+            "流動的な買い手",
+            "不満を抱えたままの買い手"
+        ],
+        correct: 1,
+        formula: "非顧客層のうち、対象事業の製品やサービスを検討したうえで購入や利用を控えるという結論を出したグループは、「第2グループ：利用しないと決めた買い手」に分類されます。製品やサービスに不満を持っている場合が多いので、それらの要因を取り除く必要があります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 「第1グループ：消極的な買い手」は、必要最低限しか支出せず、代替品があればそちらを利用する層です。<br>・3. 非顧客層3グループの分類に「流動的な買い手」という層はありません。<br>・4. 非顧客層3グループの分類に「不満を抱えたままの買い手」という層はありません。"
+    },
+    {
+        ch: 2,
+        q: "あるプロジェクト内でメンバー同士が思い描いていたユーザー像の認識が異なっていました。そこで、氏名や年齢、趣味などを具体的に設定した人物像を作成し、認識を統一しました。この手法として、もっとも適切なものを選びなさい。",
+        a: [
+            "SWOT 分析",
+            "ユーザビリティ調査",
+            "ソーシャルリスニング",
+            "ペルソナの作成"
+        ],
+        correct: 3,
+        formula: "ペルソナとは、商品やサービスの典型的な利用者をモデル化した「想定ユーザー像」を指し、氏名、年齢、趣味などを具体的に設定する手法です。設問のケースは、このペルソナの作成に該当します。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. SWOT 分析は、自社や事業の強み・弱み・機会・脅威を分析する手法であり、ユーザー像の具体化とは関係ありません。<br>・2. ユーザビリティ調査は、製品やサービスの「使いやすさ」を評価する手法であり、人物像を作成する活動ではありません。<br>・3. ソーシャルリスニングは、SNS やレビューサイトなどから消費者の「生の声」を収集・分析する手法であり、人物像を作成する活動ではありません。"
+    },
+    {
+        ch: 2,
+        q: "PEST 分析は、自社ではコントロールできない外部環境を4つの要因で分析するフレームワークです。ウェブマーケティングを取り巻く環境要因とその分類の組み合わせとして、もっとも適切なものを選びなさい。",
+        a: [
+            "個人情報保護の強化は、経済的要因（Economy）に分類される",
+            "少子高齢化は、技術的要因（Technology）に分類される",
+            "生成 AI の全面的な活用は、技術的要因（Technology）に分類される",
+            "急激な円安の進行は、政治的要因（Politics）に分類される"
+        ],
+        correct: 2,
+        formula: "生成 AI の全面的な活用は、事業環境に影響を与える技術開発の動向であるため、「技術的要因（Technology）」に分類されます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 個人情報保護の強化は、法規制や政策に関する動向であるため、「政治的要因（Politics）」に分類されます。<br>・2. 少子高齢化は、人口動態やライフスタイルの変化に関わるため、「社会的要因（Society）」に分類されます。<br>・4. 急激な円安の進行は、景気や為替の動向であるため、「経済的要因（Economy）」に分類されます。"
+    },
+    {
+        ch: 2,
+        q: "ユーザビリティを評価する手法には、ユーザーが実際に操作するテストがあります。ユーザビリティテストと行動観察調査という2つの代表的なテスト手法に関する記述として、もっとも適切なものを選びなさい。",
+        a: [
+            "ユーザビリティテストでは、事前にタスクを決めずユーザーに自由に行動してもらう",
+            "行動観察調査は、事前に細かい操作手順を決めて UI の操作性のみを評価する手法である",
+            "ユーザビリティテストは、ユーザー自身も意識していない無意識の行動をとらえやすい",
+            "行動観察調査の目的は、調査の中でユーザーの課題やニーズなどを明らかにすることである"
+        ],
+        correct: 3,
+        formula: "行動観察調査は、ユーザーのリアルな状況を観察する中で、ユーザーがどのような課題やニーズを抱えているのかを発見することを目的としています。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 事前にタスクを決めず自由行動してもらうのは、行動観察調査の特徴です。ユーザビリティテストでは事前にタスクを決めます。<br>・2. 行動観察調査は、UI の操作性の評価に限定して行う手法ではなく、さらに広範な行動や状況を観察する手法です。<br>・3. ユーザーの無意識の行動や言葉にならない本音をとらえやすいのは、行動観察調査の特徴です。"
+    },
+    {
+        ch: 2,
+        q: "SNS やレビューサイトなどに投稿された消費者の「生の声を」を収集・分析するソーシャルリスニングは、顧客理解に有効な手法です。実施する際の注意点として、もっとも適切なものを選びなさい。",
+        a: [
+            "一部の極端な意見であっても、声が大きいものは最優先で対応すべきである",
+            "収集した顧客の意見は、自社の理念にかかわらずすべてを鵜呑みにすべきである",
+            "一度きりの調査でも、市場や顧客の変化の傾向を十分にとらえることができる",
+            "個別的な定性的な意見だけでなく、全体の定量的な傾向も見て判断すべきである"
+        ],
+        correct: 3,
+        formula: "ソーシャルリスニングでは、一部の目立つ意見（定性的な情報）に惑わされず、全体の投稿数の推移やポジティブ・ネガティブ投稿比率といった定量的な情報も確認し、バランスの取れた判断をすることが重要です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 一部の「声の大きい」意見に惑わされないようにすることが重要です。<br>・2. 収集した顧客の声はあくまで一意見であり、自社の理念や戦略と照らし合わせて取捨選択する必要があります。<br>・3. 市場や顧客の変化をいち早く生み出すためには、一度きりではなく継続的に実施することが重要です。"
+    },
+    {
+        ch: 2,
+        q: "競合分析では、自社の事業や製品に対する競合をいくつかの種類に分類して考えます。競合の分類に関する記述として、もっとも適切なものを選びなさい。",
+        a: [
+            "同じ製品やサービスで顧客のニーズを満たす競合を、間接競合と呼ぶ",
+            "異なる製品やサービスで顧客のニーズを満たす競合を、直接競合と呼ぶ",
+            "自社の製品の代替品を提供し同じ顧客ニーズを満たす競合を、代替競合と呼ぶ",
+            "自社のターゲット層が検索しそうなキーワードで検索結果の上位に表示されるサイトは競合に含めない"
+        ],
+        correct: 2,
+        formula: "自社の製品やサービスの代替品を提供し、同じ顧客のニーズを満たすグループは、「代替競合」といいます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 同じ製品やサービスで顧客のニーズを満たすのは「直接競合」です。<br>・2. 異なる製品やサービスで同じ顧客のニーズを満たすのは「間接競合」です。<br>・4. 自社のターゲット層が検索しそうなキーワードで検索結果の上位に表示されるサイトは「競合サイト」として、分析対象に含めます。"
+    },
+    {
+        ch: 2,
+        q: "ある業界は、原材料を供給する企業が数社に寡占されており価格交渉力が非常に強い状況です。また、製品の差別化が難しく、多くの同業他社が激しい価格競争を繰り広げています。なお、一部の代替製品も存在するものの、現状では市場シェアは限定的です。5フォース分析でこの業界を分析した場合の状況として、もっとも適切なものを選びなさい。",
+        a: [
+            "「売り手の交渉力」は弱いが、「買い手の交渉力」が特に強い状態である",
+            "「新規参入の脅威」と「代替品の脅威」が特に強い状態である",
+            "「売り手の交渉力」と「競合他社の脅威」が特に強い状態である",
+            "5つの力がすべて弱く、収益を上げやすい魅力的な市場である"
+        ],
+        correct: 2,
+        formula: "「原材料を供給する企業が数社」という状況は「売り手の交渉力」が強いことを示し、「多くの同業他社が激しい価格競争」をしている状況は「競合他社の脅威」が強いことを示しているため、この2つの力が特に強いと判断できます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 設問では「買い手の交渉力」については言及がなく判断できませんが、「売り手の交渉力」は強い状況です。<br>・2. 設問では「新規参入の脅威」については言及がなく判断できませんが、「代替品の脅威」は限定的です。<br>・4. 少なくとも2つの力が強いため、収益を上げにくい厳しい市場環境です。"
+    },
+    {
+        ch: 2,
+        q: "ある飲料メーカーは、市場を「若年層」「中年層」「高齢層」に分け、その中で所得が高く健康志向の強い「中年層」をターゲットユーザーとすることに決めました。また、競合が少ない「高機能・高価格」という独自の立ち位置で商品を展開することにしました。この一連の分析ステップを示すフレームワークとして、もっとも適切なものを選びなさい。",
+        a: [
+            "PEST 分析",
+            "STP 分析",
+            "SWOT 分析",
+            "4C 分析"
+        ],
+        correct: 1,
+        formula: "市場を細分化する（セグメンテーション）、狙う市場を決める（ターゲティング）、市場での立ち位置を明確にする（ポジショニング）という一連の流れは、STP 分析に該当します。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. PEST 分析は、外部環境の大きな流れを分析する手法であり、市場の細分化やターゲティングは行いません。<br>・3. SWOT 分析は、内部環境と外部環境から強み・弱み・機会・脅威を分析する手法です。<br>・4. 4C 分析は、顧客視点から製品や価格などを分析する手法ですが、市場の細分化から立ち位置決定までの一連のプロセスは含みません。"
+    },
+    {
+        ch: 2,
+        q: "Google アナリティクスで分析したところ、ある重要なページの離脱率が 90% と非常に高いことが判明しました。この「何が起きているか」という定量的な事実に対し、次に「なぜそうなったか」というユーザー心理を探るための分析手法として、もっとも適切なものを選びなさい。",
+        a: [
+            "さらに詳細なセッション数やユーザー数などの定量データを分析する",
+            "ヒートマップやセッションリプレイで実際のユーザー行動を可視化する",
+            "競合サイトの流入チャネルを Similarweb などのツールで調査する",
+            "サイト全体のコンバージョン率の推移を長期的に観察する"
+        ],
+        correct: 1,
+        formula: "離脱率が高い原因（なぜそうなったか）を探るためには、数値データ（定量的な分析）だけではわからず、ヒートマップやセッションリプレイを用いてユーザーの具体的な行動や心理（定性的な分析）を把握することが有効です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1.、4. これらはいずれも定量的な分析であり、「なぜ」という問いの直接的な答えにはなりにくいです。<br>・3. 競合の調査は有効ですが、自社サイトの特定ページの離脱原因を探る直接的な手法ではないため優先度が低いです。"
+    },
+    {
+        ch: 2,
+        q: "ある企業のマーケティング担当者が、新商品のペルソナ作成に着手しましたが、ゼロから具体化することに難しさを感じています。この状況において、思考の出発点を得るために生成 AI を効果的に活用する方法として、もっとも適切なものを選びなさい。",
+        a: [
+            "議論の叩き台となるペルソナの草案を、複数のパターンで作成させる",
+            "生成 AI に最終的なペルソナを完全に作成させ、それをそのまま採用する",
+            "ペルソナ作成は生成 AI には不向きなため、従来どおり自力で行う",
+            "生成 AI に競合企業のペルソナを特定させ、それをそのまま流用する"
+        ],
+        correct: 0,
+        formula: "生成 AI は、ゼロから何かを生み出す際の「叩き台」や「草案」の作成に長けています。複数のパターンのペルソナ案を出力させ、それをもとに人間が議論し解像度を高めるのが、もっとも効果的で現実的な活用法です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. 生成 AI の出力は完璧ではなく、あくまで補助ツールととらえるべきです。そのまま採用するのはリスクが高いです。<br>・3. 生成 AI はペルソナ作成の草案作りなどで有効活用できるため、不向きと決めつけるのは適切ではありません。<br>・4. 競合のペルソナをそのまま流用しても自社の戦略には合致しない可能性が高く、さらに倫理的な問題もあります。"
+    },
+    {
+        ch: 2,
+        q: "ある SaaS 企業は、VRIO 分析を用いて経営資源を評価しました。特許取得済みの独自 AI アルゴリズムは4項目すべてを満たし、経験豊富な開発チームは経済価値と希少性は高いが、模倣は比較的容易だと判明しました。また、長年築いた高いブランド認知度は経済価値・希少性・模倣困難性は満たすものの、それを活かす専門部署や全社的な方針が不足している状態でした。この企業が持続的な競争優位性を最大化するために、もっとも優先すべき経営判断を選びなさい。",
+        a: [
+            "模倣が容易な開発チームは競争優位につながらないため、人員整理を検討すべきである",
+            "独自 AI アルゴリズムはすでに競争優位の源泉なので、現状維持で問題ない",
+            "ブランド認知度を活かす組織体制を構築し、宝の持ち腐れ状態を解消すべきである",
+            "希少性が低い一般的なオフィス用ソフトウェアのライセンス費用を削減すべきである"
+        ],
+        correct: 2,
+        formula: "VRIO 分析において、経済価値（Value）・希少性（Rarity）・模倣困難性（Imitability）の3つを満たしていても、それを活用する組織（Organization）がなければ「持続的な競争優位性」にはならず、ポテンシャルを最大限に活かせません。この「宝の持ち腐れ状態」を解消し、競争優位性を最大化するために組織体制を構築することが、もっとも効果的な施策となります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 開発チームは模倣困難性が低くても「一時的な競争優位」の源泉であり、人員整理ではなく待遇改善などで人材流出を防ぐリテンション施策が求められます。<br>・2. 独自 AI アルゴリズムは「最大持続的な競争優位」の源泉ですが、その優位性を維持・強化するためには継続的な投資や開発が必要です。現状維持は最善策ではありません。<br>・4. オフィス用ソフトウェアは競争上の優位性を生み出さない「競争均衡」の状態であり、コスト削減は有効かもしれませんが、競争優位性を最大化するという目的における優先度は低いです。"
+    },
+    {
+        ch: 2,
+        q: "ある都市のホテル業界は、「豪華な設備」「手厚いフロントサービス」「豊富なアメニティ」といった要因で各社が競争していました。そこへ新規参入した A 社は、フロントを無人化し、アメニティを最小限にする一方、これまで業界が重視してこなかった「地域住民との交流イベント」や「宿泊者限定のオンラインコミュニティ」という新しい価値を創造しました。これによって、従来のホテルを敬遠していた「その土地の文化を深く体験したい」と考える新たな顧客層の獲得に成功しました。この A 社の戦略として、もっとも適切なものを選びなさい。",
+        a: [
+            "既存市場の競争要因を強化し、競合他社を凌駕するレッド・オーシャン戦略である",
+            "非顧客層の共通点に着目し、新たな価値曲線を描くブルー・オーシャン戦略である",
+            "アンゾフの成長マトリクスにおける市場浸透戦略で、既存顧客の満足度を高めた",
+            "5フォース分析に基づき、買い手や売り手の交渉力を弱めることに成功した戦略である"
+        ],
+        correct: 1,
+        formula: "A 社は、業界標準の競争要因を「取り除く（フロント）」「減らす（アメニティ）」一方で、新たな価値を「付け加える（イベント、コミュニティ）」ことで、競合のいない新しい市場を創造しています。また、従来のホテルを敬遠していた「非顧客層」を取り込んでおり、これらはブルー・オーシャン戦略の典型的な特徴です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. A 社は既存の競争ルールから外れたところで戦っており、レッド・オーシャン戦略とは逆の考え方です。<br>・3. 新しい顧客層を開拓しているため、既存市場・既存顧客を対象としてシェア拡大を目指す市場浸透戦略には該当しません。<br>・4. A 社の戦略は業界構造を分析する 5 フォース分析の枠組みで説明できる戦略ではなく、競争のない市場を創造するブルー・オーシャン戦略の考え方に基づいています。"
+    },
+    {
+        ch: 2,
+        q: "ある EC サイトは 3C 分析の結果、「顧客はさらに迅速な配送を求めている」「競合は物流に課題を抱えている」「自社は商品開発力は高いが物流網が弱い」という現状を把握しました。これをもとにクロス SWOT 分析を行ったところ、「物流網の弱みを克服し、競合より優れた配送サービスという市場機会を掴む」という段階的戦略（WO 戦略）が重要であると判断しました。この戦略の実行には大規模な投資が必要で、失敗のリスクともないます。この課題の優先順位付けの考え方として、もっとも適切なものを選びなさい。",
+        a: [
+            "高インパクト・高工数の課題であるため、十分な計画を立てて戦略的に取り組むべきである",
+            "高インパクトだが低工数で実行できる課題なので、最優先で今すぐ着手すべきである",
+            "低インパクトだが高工数の課題と判断し、実行は見送るか、やらないことを検討すべきである",
+            "失敗のリスクがあるため、低インパクト・低工数のほかの課題から先に着手すべきである"
+        ],
+        correct: 0,
+        formula: "この戦略は、成功すれば市場機会を掴めるため「インパクトが高い」一方、大規模な投資が必要なため「工数が高い」課題に分類されます。このような課題は、4 象限マトリクスにおいて「計画的にやる」べき象限に該当し、十分な計画を立て、予算や人員を確保したうえで戦略的に取り組む必要があります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. 大規模な投資が必要なため「低工数」ではありません。「今すぐやる」べき課題は、少ない労力で大きな成果が期待できます。<br>・3. 市場機会を掴む重要な戦略であるため「低インパクト」ではありません。「見送る・やらない」課題は、効果が薄いものです。<br>・4. リスクを理由に重要な課題から目を背け、「後回しにする」べき課題にリソースを割くのは、戦略的な意思決定とは言えません。"
+    },
+    {
+        ch: 2,
+        q: "ある企業は、STP 分析に基づき「都心在住で、価格よりも品質とデザインを重視する 20代女性」をターゲットに定め、「高価格帯だが、流行の最先端をいく先鋭的なデザイン」というポジショニングを確立しました。その後のマーケティングミックス（4P）において、主な流通（Place）チャネルを「地方の量販店」に設定し、販売促進（Promotion）として「大幅な割引クーポン」を多用しました。このマーケティング戦略全体に関する評価として、もっとも適切なものを選びなさい。",
+        a: [
+            "STP 分析と 4P 分析の各要素が有機的に連携しており、一貫性のある優れた戦略である",
+            "STP 分析で設定したターゲットやポジショニングと、4P 戦略の間に矛盾が生じている",
+            "販売促進（Promotion）の戦略は適切なので、ターゲットに関係なく全体に割引を実施すべきである",
+            "流通（Place）と販売促進（Promotion）は優れているが、STP 分析のポジショニングを見選ぶべきである"
+        ],
+        correct: 1,
+        formula: "STP 分析で設定した「都心在住」「高品質志向」「先鋭的なデザイン」というターゲットとポジショニングに対し、4P の「地方の量販店での流通」や「割引クーポンによる販売促進」は明らかに矛盾しています。戦略は上位から下位まで一貫していることが重要です。このケースではその一貫性が崩れているため、戦略が機能しない可能性が高いと判断できます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 戦略に一貫性がなく、連携が取れていません。<br>・3. ターゲットに関係なく全体に割引を実施するという提案は、誤ったアプローチです。<br>・4. 流通と販売促進はターゲット層に合致しておらず、優れているとは言えません。見直すべきは STP 分析そのものではなく、それに合致しない 4P です。"
+    },
+
+    //3章
+    {
+        ch: 3,
+        q: "ある企業で KGI を「売上 1 億円」と設定しました。この KGI を達成するための KPI の設定方法として、もっとも適切なものを選びなさい。",
+        a: [
+            "KGI を分解し、店舗売上 5,000 万円と EC 売上 5,000 万円を KPI とする",
+            "「認知度向上」を KSF とし、KPI を「広告の表示回数 20% 増」とする",
+            "KPI は具体的な数値である必要はないため、「顧客満足度を向上させる」とする",
+            "競合他社が設定している KPI を参考に、同じ「サイト訪問者数」を KPI とする"
+        ],
+        correct: 1,
+        formula: "KPI は、KGI を達成するための KSF を具体的な行動レベルにまで落とし込み、数値化したものです。KSF を「認知度向上」にした場合、KPI は「広告の表示回数を 20% 増やす」などが適切です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. KGI を単純に分解しただけであり、事業の進むべき戦略が導かれないため、正しい KPI 設定とはいえません。<br>・3. KPI は定量的に測定可能な指標を定めます。<br>・4. KPI は自社の KGI に基づいて設定する必要があり、競合他社の KPI をそのまま採用しても、自社の KGI を実現するための戦略と合致しないため、不適切です。"
+    },
+    {
+        ch: 3,
+        q: "企業のデジタル化戦略を推進する際の考え方として、もっとも適切なものを選びなさい。",
+        a: [
+            "専門的な IT 知識が不可欠なため、情報システム部門が単独で主導する",
+            "経営戦略とは切り離し、ウェブサイトの改善施策のみに集中して進める",
+            "経営層と現場が一体となり、全社的な経営目標を達成する手段として推進する",
+            "流行のデジタルツールをまず導入し、活用方法はあとから検討する"
+        ],
+        correct: 2,
+        formula: "デジタル化戦略は経営戦略と密接に連動させる必要があり、経営層と現場が一体となって推進することが成功の鍵とされています。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 情報システム部門が単独で進めるのではなく、経営層と現場が一体となって進めます。<br>・2. ウェブサイトの活用も重要ですが、経営戦略と密接に連動させる必要があります。<br>・4. 目的もなくツールを導入するような IT 投資ではなく、企業全体の目標やビジョンに合わせたデジタル施策が求められます。"
+    },
+    {
+        ch: 3,
+        q: "サポートモデルの主な目的について説明した内容として、もっとも適切なものを選びなさい。",
+        a: [
+            "サポートモデルの目的は、電話対応などのコストを削減することのみである",
+            "サポートモデルの目的は、顧客満足度の向上と対応コストの削減である",
+            "サポートモデルでは商品の販売を行わないため、売上への貢献は期待できない",
+            "サポートモデルは既存顧客向けのため、新規顧客の開拓にはつながらない"
+        ],
+        correct: 1,
+        formula: "サポートモデルの目的は、製品やサービスの利用者に対し適切な情報を迅速に提供して満足度を高め、営業やコールセンターの対応コストを減らすことです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. サポートモデルの目的はコスト削減だけではありません。<br>・3. サポートモデルでは既存顧客の購買増加も期待できます。<br>・4. オープンなサポートにすることで、新規顧客の開拓も期待できます。"
+    },
+    {
+        ch: 3,
+        q: "広告収益を得ることを目的としたメディアモデルのサイト運営において、もっとも適切な考え方を選びなさい。",
+        a: [
+            "広告主に媒体価値を認めてもらうため、ページビュー数などの規模を示す指標が重要である",
+            "収益に直結するため、広告のインプレッション数だけを追求すべきである",
+            "ユーザー体験を損なうため、サイト内に広告を掲載すべきではない",
+            "コンテンツの質が低いとしても、収益に直結しないため、集客施策のみに注力すべきである"
+        ],
+        correct: 0,
+        formula: "広告事業としてのメディアモデル戦略では、広告主にとって魅力的な媒体になることが重要であり、その価値を示すためにページビュー数や月間アクティブユーザー（MAU）などの指標が重視されます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. インプレッション数だけを追求するのではなく、媒体としての価値（ページビュー数や MAU など）も重要です。<br>・3. 広告収益を目的としているモデルであるため、前提が矛盾しています。<br>・4. 広告事業において質の低いコンテンツではユーザーが集まらず、媒体価値が下がってしまいます。"
+    },
+    {
+        ch: 3,
+        q: "ある企業が「見込み客の連絡先を獲得し、その情報を営業部門に引き渡して商談につなげる」ことを目的にウェブサイトを運営しています。この目的にもっとも合致する MELSA モデルを選びなさい。",
+        a: [
+            "メディアモデル",
+            "イーコマースモデル",
+            "サポートモデル",
+            "リードジェネレーションモデル"
+        ],
+        correct: 3,
+        formula: "リードジェネレーションモデルは、見込み客（リード）をデジタル上で獲得し、オンライン・オフラインでの接客を通して顧客を獲得するモデルです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. メディアモデルは、コンテンツ提供による認知拡大やブランディングを主な目的とするモデルです。<br>・2. イーコマースモデルは、オンラインで集客から商品購入まで完結させることを目的とするモデルです。<br>・3. サポートモデルは、既存顧客のロイヤルティ向上や顧客対応・問い合わせ対応などのコスト削減、潜在顧客への認知拡大を主な目的とするモデルです。"
+    },
+    {
+        ch: 3,
+        q: "ウェブサイトのリニューアル後、問い合わせ件数は変わらなかったものの、営業部門から「商談後の受注率が上がった」との報告がありました。この状況から読み取れることとして、もっとも適切なものを選びなさい。",
+        a: [
+            "ウェブサイトからのリードの質が向上した",
+            "ウェブサイトの集客数が増加した",
+            "リニューアルは失敗だったといえる",
+            "ウェブサイトの滞在時間が長くなった"
+        ],
+        correct: 0,
+        formula: "問い合わせ件数（リードの量）は変わらずに受注率が上がったということは、獲得したリードの中に、より購買意欲の高いユーザーの割合が増えた、つまり「リードの質」が向上したと解釈できます。リードジェネレーションモデルではリードの質が重要視されます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. 問い合わせ件数が変わらないため、ウェブサイトの集客数が増加したとは考えづらいです。<br>・3. 最終的な成果である受注率が上がっているため、失敗とはいえません。<br>・4. 滞在時間が長いことが必ずしもリードの質（受注率）の向上に直結するとは限りません。"
+    },
+    {
+        ch: 3,
+        q: "ある SaaS 企業が、既存顧客向けに FAQ コンテンツをウェブサイトに多数掲載したところ、コールセンターへの入電数が減少しました。この施策が該当する MELSA モデルとして、もっとも適切なものを選びなさい。",
+        a: [
+            "メディアモデル",
+            "イーコマースモデル",
+            "リードジェネレーションモデル",
+            "サポートモデル"
+        ],
+        correct: 3,
+        formula: "サポートモデルは、FAQ などをウェブサイト上に整備することで課題を自己解決できるよう促し、問い合わせ業務の負担を軽減しつつ、顧客体験の向上と潜在顧客への認知拡大を目指するモデルです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. メディアモデルは、コンテンツ提供による認知拡大やブランディング向上を主な目的とするモデルです。<br>・2. イーコマースモデルは、オンラインで集客から商品購入まで完結させることを目的とするモデルです。<br>・3. リードジェネレーションモデルは、デジタル上で見込み客を獲得し、顧客を増やすことを目的としたモデルです。"
+    },
+    {
+        ch: 3,
+        q: "イーコマースサイトの KGI を「売上 20% アップ」とし、そのための KSF を「コンバージョン率（CVR）の改善」と設定しました。この KSF を達成するための KPI として、もっとも適切なものを選びなさい。",
+        a: [
+            "広告からのサイト流入数を 30% 増やす",
+            "カートから購入完了までのステップにおける離脱率を 5% 改善する",
+            "顧客 1 人あたりの購入単価を 1,000 円上げる",
+            "新規ユーザーを 1,000 人増やす"
+        ],
+        correct: 1,
+        formula: "コンバージョン率（CVR）の改善という KSF は、サイトを訪れたユーザーが購入に至るまでのプロセスにおける障壁を取り除くことで達成されます。カートから購入完了までの離脱率を改善することは、KSF を実現する具体的な KPI の一例となります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1.、4. サイト訪問者数を増やすための KPI であり、KSF である「コンバージョン率（CVR）の改善」とは直接関係ありません。<br>・3. 顧客単価を上げるための KPI であり、これも設問の KSF とは目的が異なります。"
+    },
+    {
+        ch: 3,
+        q: "あるサイトのアーンドメディアにおいて、インプレッション数（Imp）が 30,000、リーチ数（Reach）が 15,000、クリック数（Click）が 500 でした。クリック率（CTR）として、もっとも適切なものを選びなさい。なお、クリック率の計算にはリーチ数を分母として用いるものとします。",
+        a: [
+            "0.03%",
+            "1.67%",
+            "2.50%",
+            "3.33%"
+        ],
+        correct: 3,
+        formula: "計算式は「CTR ＝ クリック数 ÷ リーチ数 × 100」です。したがって、500 ÷ 15,000 × 100 ≒ 3.33% となります。<br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 3,
+        q: "あるサイトのオウンドメディアにおいて、インプレッション数（Imp）が 10,000、リーチ数（Reach）が 5,000、クリック数（Click）が 3,000、コンバージョン数（CV）が 3 でした。コンバージョン率（CVR）として、もっとも適切なものを選びなさい。なお、コンバージョン率の計算にはリーチ数を分母として用いるものとします。",
+        a: [
+            "0.06%",
+            "0.10%",
+            "0.03%",
+            "0.60%"
+        ],
+        correct: 0,
+        formula: "計算式は「CVR ＝ コンバージョン数 ÷ リーチ数 × 100」です。したがって、3 ÷ 5,000 × 100 ＝ 0.06% となります。<br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 3,
+        q: "ある EC サイトにおいて、訪問した全ユーザー数が 40,000 人、そのうち商品一覧ページを見たユーザー数が 3,000 人、そのうち商品詳細へ遷移したユーザー数が 300 人でした。このときの商品一覧到達率として、もっとも適切なものを選びなさい。",
+        a: [
+            "50.00%",
+            "10.00%",
+            "7.50%",
+            "0.75%"
+        ],
+        correct: 2,
+        formula: "計算式は「商品一覧到達率 ＝ 商品一覧ページ閲覧ユーザー数 ÷ 全訪問ユーザー数 × 100」です。したがって、3,000 ÷ 40,000 × 100 ＝ 7.50% となります。<br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 3,
+        q: "ある EC サイトにおいて、訪問した全ユーザー数が 6,000 人、商品詳細を閲覧したユーザー数が 300 人、商品をカートに投入したユーザー数が 50 人、そのうち購入に至ったユーザー（CV）が 4 人でした。カート投入ユーザー数に対するコンバージョン率（CVR）として、もっとも適切なものを選びなさい。",
+        a: [
+            "0.07%",
+            "16.67%",
+            "1.33%",
+            "8.00%"
+        ],
+        correct: 3,
+        formula: "カート投入ユーザー数に対するコンバージョン率なので、計算式は「CVR ＝ コンバージョン数 ÷ カート投入ユーザー数 × 100」です。したがって、4 ÷ 50 × 100 ＝ 8.00% となります。<br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 3,
+        q: "リードジェネレーションを目的とするサイトを訪問したユーザー数が 500 人、そのうち問い合わせ（CV）に至ったユーザーが 20 人、そのうち商談に至ったユーザーが 8 人でした。このサイトのコンバージョン率（CVR）として、もっとも適切なものを選びなさい。",
+        a: [
+            "1.60%",
+            "4.00%",
+            "5.00%",
+            "40.00%"
+        ],
+        correct: 1,
+        formula: "計算式は「CVR ＝ コンバージョン数 ÷ 訪問者数 × 100」です。したがって、20 ÷ 500 × 100 ＝ 4.00% となります。<br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 3,
+        q: "リードジェネレーションを目的とするサイトにおいて、訪問者数が 1,500 人、問い合わせ数（CV）が 50 人、商談に至ったユーザーが 20 人、そのうち受注して顧客となった件数が 5 件でした。このサイト経由の受注率として、もっとも適切なものを選びなさい。",
+        a: [
+            "25.00%",
+            "10.00%",
+            "66.67%",
+            "0.33%"
+        ],
+        correct: 0,
+        formula: "受注率は、商談に至ったリードのうち、顧客となったリードの割合です。計算式は「受注率 ＝ 顧客数 ÷ 商談数 × 100」なので、5 ÷ 20 × 100 ＝ 25.00% となります。<br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 3,
+        q: "あるサポートサイトの製品 A に関する FAQ コンテンツにおいて、サポート一覧ページのページビュー数が 4,000、サポート詳細ページのページビュー数が 500、そのページを閲覧したあとに電話などで問い合わせに至った件数が 200 件でした。この場合の問い合わせ転換率として、もっとも適切なものを選びなさい。",
+        a: [
+            "1.25%",
+            "5.00%",
+            "12.50%",
+            "40.00%"
+        ],
+        correct: 3,
+        formula: "問い合わせ転換率は、サポート詳細ページを閲覧したユーザーのうち、問い合わせに至ったユーザーの割合です。計算式は「問い合わせ転換率 ＝ 問い合わせ数 ÷ サポート詳細ページビュー数 × 100」なので、200 ÷ 500 × 100 ＝ 40.00% となります。<br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 3,
+        q: "あるアプリ B において、先月のインストール数が 4,000、月間アクティブユーザー（MAU）が 800 人、そのうち課金しているユーザーが 100 人でした。このアプリの課金率として、もっとも適切なものを選びなさい。",
+        a: [
+            "2.50%",
+            "12.50%",
+            "20.00%",
+            "40.00%"
+        ],
+        correct: 1,
+        formula: "課金率は、月間アクティブユーザー（MAU）のうち、課金ユーザーが占める割合です。計算式は「課金率 ＝ 課金人数 ÷ アクティブユーザー数 × 100」なので、100 ÷ 800 × 100 ＝ 12.50% となります。<br>そのほかの選択肢は、計算結果が異なるため、不適切です。"
+    },
+    {
+        ch: 3,
+        q: "ある健康食品会社は、40 代女性をターゲットにしたオウンドメディアを運営し、健康に関する質の高い記事を多数掲載しています。記事ページには自社 EC サイトで販売するサプリメントへのリンクを設置しています。解析の結果、メディアのページビュー数や SNS でのシェア数は順調に増加しているものの、EC サイトへ遷移するユーザー数は横ばいという課題が判明しました。この状況から考えられる課題として、もっとも可能性の高いものを選びなさい。",
+        a: [
+            "メディアのコンテンツの質が低いため、ユーザーの信頼を得られていない",
+            "メディアを訪問しているユーザー層と、EC サイトのメインターゲット層に乖離が生じている",
+            "EC サイトの購入プロセスに課題がある",
+            "SNS でのシェア数が伸び悩んでおり、ユーザーの拡散行動が不足している"
+        ],
+        correct: 1,
+        formula: "メディアの記事テーマや切り口に惹かれて訪れるユーザーは多いものの、その属性やニーズが実際にサプリメントを購入するメインターゲット層と一致していない可能性が高いです。結果として、ページビュー数やシェア数は増えても、EC サイトへの遷移数は横ばいになります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. ページビュー数やシェア数が増加していることから、一概にコンテンツの質が低いとは言えません。<br>・3. 購入プロセスの課題は「EC サイトへ遷移したあとの購入率低下」には影響しますが、設問の課題は「EC サイトへの遷移ユーザー数が横ばい」であり、問題のフェーズが異なります。<br>・4. 設問では「SNS でのシェア数は順調に増加している」ことがわかっているため、シェア数は伸び悩んでいません。"
+    },
+    {
+        ch: 3,
+        q: "ある BtoB 向け勤怠管理システムを提供する企業は、企業のマネージャー層をターゲットにしたホワイトペーパー「部下の残業時間を 30% 削減するマネジメント術」をウェブサイトで提供し、多くのダウンロード数を獲得しています。ホワイトペーパーでは、マネジメント術を徹底解説し、最後の 1 ページだけで勤怠管理システムの機能を紹介しています。しかし、ダウンロードしたリードの商談化率が目標を大幅に下回っていることが課題となっています。この課題の原因と現実的な対応策の組み合わせとして、もっとも適切なものを選びなさい。",
+        a: [
+            "原因：ホワイトペーパーのタイトルが一般的なマネジメント関心層を広く惹きつけてしまい、勤怠管理システムの導入意欲が低い層まで集めている<br>対応策：商談化率の目標値を現実的な数値に引き下げる",
+            "原因：ダウンロード後の営業担当者によるアプローチが遅れていて、リードの関心が薄れて商談につながっていない<br>対応策：リード獲得後 5 分以内に架電する",
+            "原因：ホワイトペーパーの内容が勤怠管理システムの具体的な価値や導入効果に直結しておらず、リードの関心を高められていない<br>対応策：マネジメント術を実践するうえでの課題を挙げ、その課題を解決できるのが自社のシステムであることを明確に紹介する",
+            "原因：ダウンロードフォームの入力項目が多いため、導入検討の確度が低いリードを事前に除外できていない<br>対応策：入力項目の必須項目を任意項目に変更する"
+        ],
+        correct: 2,
+        formula: "マネジメント術に関心の高いリードは集められているものの、ホワイトペーパーのコンテンツで勤怠管理システムへの興味関心を高められていない可能性が高いです。最後の 1 ページだけで機能紹介するのではなく、マネジメント術を実践するうえでの課題も紹介し、課題を解決できるのが自社の勤怠管理システムである、といったストーリーに沿ってホワイトペーパーを見直すことが必要です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. タイトルが一般的なマネジメント関心層を惹きつけている可能性も高いですが、対応策の「商談化率の目標値を現実的な数値に引き下げる」は根本的な解決にはなっていません。<br>・2. 営業アプローチの遅れは一般的に商談化率低下の要因となり得ますが、問題文からその遅れが原因とは読み取れないため、「5 分以内の架電」が直接的な解決策とは言えません。<br>・4. フォームの入力項目の内容にもよりますが、一般的には入力項目が多いと、確度の低いリードを減らせます。また、必須項目を任意項目に変更しても確度の高いリードに絞り込めるわけではありません。"
+    },
+    {
+        ch: 3,
+        q: "ある業務用ソフトウェアメーカーは、購入者のみが閲覧できるクローズドなサポートサイトで、詳細な操作マニュアルを提供していました。しかし、専門用語が多く検索性も悪いため、ユーザーの自己解決率が上がらず、電話での問い合わせコストが想定よりも下がりませんでした。そこで、サイトを誰でも閲覧できるようオープン化し、従来の網羅的なマニュアルに加えて、ユーザーからの問い合わせ頻度が高い項目を一問一答形式でまとめた FAQ コンテンツを新たに追加する戦略に転換しました。この戦略転換によって得られる効果として、もっとも可能性の高いものを選びなさい。",
+        a: [
+            "サポートコストが完全に不要となるため、サポート部門の人員を削減できる",
+            "既存顧客が FAQ で自己解決しやすくなるため、顧客満足度が向上し、解約率が低下する",
+            "サイトがオープンになったことで競合企業にノウハウが流出するリスクがある",
+            "購入検討中の潜在顧客が製品の機能や使い方を事前に確認できるため、リードジェネレーションモデルとしての役割も担い、販売促進につながる"
+        ],
+        correct: 3,
+        formula: "オープンなサポートサイトに転換することで、マニュアルや FAQ が公開され、購入検討中の潜在顧客にも製品の優位性を紹介できるため、新規顧客の開拓（リードジェネレーションモデルとしての役割）が期待できます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. サポートコストの削減は見込めますが、完全に不要となるわけではありません。<br>・2. FAQ で自己解決しやすくなることは正しいですが、この効果はクローズドなサポートサイトのままだったとしても同じです。オープンなサポートサイトに転換したからこそ得られる効果ではありません。<br>・3. リスクとしては正しいですが、設問では「得られる効果（メリット）」を問われています。"
+    },
+    {
+        ch: 3,
+        q: "リリースから 1 年が経過したスマートフォンゲームがあります。DAU は安定しているものの、主要な売上指標である ARPU（ユーザー平均購入額）と課金率がここ数カ月、徐々に低下していました。これは、一部の高額課金ユーザーに支えられているものの、全体的な課金意欲が低下している状態を示唆しています。解決するために打つべき施策として、もっとも適切なものを選びなさい。",
+        a: [
+            "ゲーム内広告の表示頻度を増やし、広告収益の増加を図る",
+            "これまで課金したことがないユーザー限定で、お得な初心者向けパックの販売を開始する",
+            "ゲーム全体の難易度を大幅に引き上げ、アイテム購入を促す",
+            "新規ユーザーを獲得するため、大規模なテレビ CM キャンペーンを実施する"
+        ],
+        correct: 1,
+        formula: "課題は、1 日あたりのアクティブユーザー（DAU）が安定している中での「ARPU と課金率の低下」です。これは、既存のアクティブユーザーが課金に至る割合が減っていることを意味します。この状況で直接的な解決策は、課金のハードルを下げて課金率を向上させることです。初心者向けパックは、非課金ユーザーを初回課金に誘導しやすくすることで課金率の改善に直接アプローチする施策であるため、もっとも適切です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 広告収益は、課金意欲の低下という根本的な課題解決にはなりません。むしろユーザー体験を損なう可能性があります。<br>・3. 難易度を不自然に引き上げて課金を促す施策は、ユーザー体験を損ない離脱を招くリスクが高いです。<br>・4. DAU は安定しているため、新規ユーザー獲得は最優先事項ではありません。既存ユーザーの課金率低下を解決しないまま新規ユーザーを増やしても、同じ問題が繰り返される可能性が高いです。"
+    },
+
+    //4章
+    {
+        ch: 4,
+        q: "ウェブビーコン方式のアクセス解析で使われる Cookie の役割について、もっとも適切なものを選びなさい。",
+        a: [
+            "異なるデバイスでも同一ユーザーと識別する",
+            "ブラウザ単位でユーザーを識別する",
+            "ユーザーがフォームに入力した内容をサーバーに自動送信する",
+            "ウェブページの表示を高速化する"
+        ],
+        correct: 1,
+        formula: "Cookie はウェブサーバーからブラウザに送信されるデータファイルであり、ブラウザごとに保存されます。アクセス解析ツールでは、この Cookie をユーザー（ブラウザ）の識別に用いることがあります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. スマートフォンと PC など、異なるデバイスやブラウザでは別の Cookie が使われるため、別のユーザーとして扱われます。<br>・3. Cookie にはユーザーがフォームに入力した内容を自動送信する機能はありません。<br>・4. Cookie はユーザー識別のための技術であり、ページの表示速度を向上させることを目的としていません。"
+    },
+    {
+        ch: 4,
+        q: "タグマネジメントシステムを導入するメリットとして、もっとも適切なものを選びなさい。",
+        a: [
+            "HTML を直接編集せずにタグを管理できる",
+            "ウェブサイトの表示速度が速くなる",
+            "アクセス解析レポートが自動で作成される",
+            "セキュリティリスクを軽減できる"
+        ],
+        correct: 0,
+        formula: "タグマネジメントシステムを導入すると、ウェブサイトの HTML コードを直接編集することなく、管理画面からタグの追加・変更・削除を柔軟に行えます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. タグマネジメントシステムで「適切な設定」を行えば表示速度への影響を最小限に抑えることが期待できますが、必ずしも速くなるわけではありません。<br>・3. タグの管理は効率化できますが、アクセス解析レポートの作成は別途行う必要があります。<br>・4. タグマネジメントシステムは、セキュリティリスクを軽減させるためのものではありません。逆に、権限管理を誤ると情報漏洩などのリスクがあるため、運用ルールを定めて管理する必要があります。"
+    },
+    {
+        ch: 4,
+        q: "Google アナリティクスにおける「エンゲージメントのあったセッション」の定義について、もっとも適切なものを選びなさい。",
+        a: [
+            "「滞在時間が10秒以上」「2回以上のページビューまたはスクリーンビュー」「キーイベントの発生あり」のすべてを満たすセッションである",
+            "「滞在時間が10秒未満」「1ページだけ閲覧」「キーイベント発生なし」のすべてを満たすセッションである",
+            "「滞在時間が10秒以上」「2回以上のページビューまたはスクリーンビュー」「キーイベントの発生あり」のいずれかを満たすセッションである",
+            "「滞在時間が10秒未満」「1ページだけ閲覧」「キーイベント発生なし」のいずれかを満たすセッションである"
+        ],
+        correct: 2,
+        formula: "「10秒以上継続」「キーイベントが発生」「2回以上のページビューまたはスクリーンビュー」のいずれかの条件を満たしたセッションが「エンゲージメントのあったセッション」と定義されています。<br>そのほかの選択肢は定義に合致しないため、不適切です。"
+    },
+    {
+        ch: 4,
+        q: "Google アナリティクスにおける「エンゲージメント率」と、指標の1つである「直帰率」の関係について、もっとも適切なものを選びなさい。",
+        a: [
+            "これら2つの指標はまったく関係がなく、独立している",
+            "直帰率は「100% － エンゲージメント率」で算出される",
+            "エンゲージメント率が高いと、直帰率も高くなる傾向がある",
+            "サイト滞在時間が長いほど、エンゲージメント率は必ず低くなり、直帰率は必ず高くなる"
+        ],
+        correct: 1,
+        formula: "Google アナリティクスでは、直帰率は「エンゲージメントのなかったセッション」の割合を指し、「100% － エンゲージメント率」で算出できます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 2つの指標は互いに補完関係にあり、密接に関係しています。<br>・3. 関係が逆です。エンゲージメント率が高いほど、直帰率は低くなります。<br>・4. サイト滞在時間が長いセッションが増えれば、一般的にエンゲージメント率は高まり、直帰率は低下します。"
+    },
+    {
+        ch: 4,
+        q: "あるチームでは各施策の目的が曖昧になっていました。ロジックツリーを使って現状を整理することになりました。ロジックツリーの効果として、もっとも適切なものを選びなさい。",
+        a: [
+            "各施策の費用対効果が自動で計算される",
+            "施策と事業目標のつながりが可視化できる",
+            "必ず成功する施策だけを立案できる",
+            "施策の優先順位が自動的に決定される"
+        ],
+        correct: 1,
+        formula: "ロジックツリーは、KGI（事業目標）から施策までの関係性を構造化し、可視化するためのフレームワークであり、各施策が事業目標の達成にどう貢献するのかが一目でわかります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. ロジックツリーは関係性を可視化するツールであり、費用対効果を自動計算する機能はありません。<br>・3. ロジックツリーは施策の成功を保証するものではなく、あくまで施策と目標の論理的なつながりを整理し、仮説を立てるためのフレームワークです。<br>・4. ロジックツリーは情報整理や論理的な構造化には役立ちますが、優先順位を自動的に決める機能はありません。あくまで人が判断するための材料を提供するフレームワークです。"
+    },
+    {
+        ch: 4,
+        q: "サイトのSEO担当者が、検索エンジンクローラーのアクセス状況を正確に分析したいと考えています。この目的にもっとも適したデータ取得方式を選びなさい。",
+        a: [
+            "ウェブビーコン方式",
+            "Measurement Protocol",
+            "Cookieを利用する方式",
+            "サーバーログ方式"
+        ],
+        correct: 3,
+        formula: "サーバーログ方式は、ウェブサーバーのログファイルを分析する方法であり、その特徴として「検索エンジンクローラーのアクセス状況を分析できる点」が挙げられます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. ウェブビーコン方式は JavaScript を実行しないクローラーを計測できないため、設問の目的には不向きです。<br>・2. Measurement Protocol は任意の環境からデータを送る仕組みであり、クローラーのアクセスを自動的に送信するものではないため、設問の目的には不向きです。<br>・3. Cookie はブラウザに情報を保存する技術であり、クローラーのアクセス分析には直接関係しません。"
+    },
+    {
+        ch: 4,
+        q: "ある EC サイトでは、商品ページ（example.com）とカートページ（example.jp）のドメインが異なっています。この場合に発生し得る問題として、もっとも適切なものを選びなさい。なお、商品ページとカートページは同じ Google アナリティクスのデータストリームで計測しています。",
+        a: [
+            "商品ページからカートページへの遷移時に Google アナリティクスで別のユーザーとして計測される",
+            "example.com サイトの表示速度が著しく低下する",
+            "Google 広告のクリック数が計測できなくなる",
+            "サーバーのアクセスログが記録されなくなる"
+        ],
+        correct: 0,
+        formula: "Google アナリティクスはファーストパーティ Cookie を使ってユーザーを識別しています。異なるドメイン間では Cookie を共有できないため、特別な設定（クロスドメイントラッキング）をしない限り、ユーザーがドメインをまたぐと別のユーザー・セッションとして扱われてしまいます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. ドメインが異なること自体が表示速度を著しく低下させる原因とはなりません。<br>・3. Google 広告のクリック数の計測に、カートページのドメインが異なっていることが影響を与えることはありません。<br>・4. 各サーバーのアクセスログは、ドメインが異なっていても通常どおり記録されます。"
+    },
+    {
+        ch: 4,
+        q: "ある企業がキャンペーンメルマガ経由のアクセスをキャンペーンごとに Google アナリティクスで計測したいと考えています。この目的を達成するために、もっとも適切な手段を選びなさい。",
+        a: [
+            "IP アドレスでアクセス元を特定する",
+            "URL に UTM パラメータを付与する",
+            "クロスドメイントラッキングを設定する",
+            "Cookie の有効期限を延長する"
+        ],
+        correct: 1,
+        formula: "URL に utm_campaign などの UTM パラメータを付けることで、どのキャンペーンメルマガ経由のアクセスなのかを判別できるようになります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. IP アドレスは接続元のネットワークを示すものであり、どのメルマガ経由のアクセスかは特定できません。<br>・3. クロスドメイントラッキングは、複数のドメインをまたぐユーザーの行動を追跡するための設定であり、流入元は特定できません。<br>・4. Cookie の有効期限を延ばしても、どのメルマガ経由のアクセスかを識別できません。延長はユーザーの追跡期間を長くする効果はありますが、流入元を区別することはできません。"
+    },
+    {
+        ch: 4,
+        q: "ある企業がアクセス解析におけるデータ取得の効率化を目的にタグマネジメントシステムを導入しました。その後の運用における考え方として、もっとも適切なものを選びなさい。",
+        a: [
+            "ツール導入が完了したのでデータ取得設計は不要である",
+            "ビジネスゴールを達成するための手段として活用すべきである",
+            "サイト構成を理解せずとも正確なデータ取得が可能になった",
+            "システム担当者に任せればマーケティング担当は関与不要である"
+        ],
+        correct: 1,
+        formula: "タグマネジメントシステムの導入はあくまで手段であり、それ自体が目的ではありません。自社のビジネスゴールは何か、ウェブサイトをどう活用するかといった全体像の中で、目標達成に向けた施策の一部として活用することが重要です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. ツールを導入するだけでなく、ビジネスゴールに基づいたタグの設計・運用を行うことが重要です。<br>・3. 対象サイトの構成を十分に理解していないと、タグの実装漏れや不要な発火が生じ、データ精度が低下するおそれがあります。<br>・4. アクセス解析はマーケティング、システム、開発など多くの関係者が連携して進めるプロジェクトであり、担当者間の連携が不可欠です。"
+    },
+    {
+        ch: 4,
+        q: "現代のアクセス解析ではユーザーの多様な行動を「イベント」としてとらえています。このイベントに付随する「パラメータ」の関係について、もっとも適切なものを選びなさい。",
+        a: [
+            "パラメータはイベントの背景や状況を補足するための情報である",
+            "イベントさえ取得すればユーザーの意図を詳細に分析できる",
+            "イベントとパラメータは同じ意味で使われる同義語である",
+            "パラメータはページビュー数を計測するためにのみ使われる"
+        ],
+        correct: 0,
+        formula: "パラメータは、イベント発生時に一緒に記録される補足情報です。例えば「動画再生」イベントに対して「動画タイトル」などの情報を付加できます。これによって分析の幅が広がります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. イベント単体では「何をしたか」しかわかりません。「どのページで」「どのボタンを」といった詳細な情報を理解するためにパラメータが必要です。<br>・3. イベントは「行動」そのものを指し、パラメータはそれに付随する「補足情報」であるため、同義語ではなく、明確に異なる概念です。<br>・4. 動画の再生時間やフォームの選択肢など、ページビュー以外の多様なイベントに対してもパラメータを使用できます。"
+    },
+    {
+        ch: 4,
+        q: "Google アナリティクスのイベントデータ保持期間「2カ月」について、その仕様や設定に関する記述として、もっとも適切なものを選びなさい。",
+        a: [
+            "初期設定の「2カ月」のままでもすべてのレポートで長期分析が可能である",
+            "保持期間を過ぎるとプロパティからすべてのイベントデータが完全に消去される",
+            "データ探索レポートに影響する設定で、「14カ月」に変更できる",
+            "イベントデータ保持期間は Google のポリシーで固定されており変更できない"
+        ],
+        correct: 2,
+        formula: "イベントデータ保持期間は初期設定では「2カ月」であり、この設定はデータ探索レポートに影響します。長期的な分析を行いたい場合は、設定画面から「14カ月」に延長できます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. データ探索レポートでは、保持期間を過ぎたデータは分析できなくなります。<br>・2. 「標準レポート」は保持期間を過ぎても集計データは確認可能です。<br>・4. 管理画面から「2カ月」または「14カ月」を選択して設定を変更できます。"
+    },
+    {
+        ch: 4,
+        q: "Apple のブラウザに搭載されている ITP（Intelligent Tracking Prevention）機能が、ウェブ解析に与える影響について、もっとも適切なものを選びなさい。",
+        a: [
+            "サードパーティ Cookie のみが規制対象でファーストパーティは影響を受けない",
+            "ファーストパーティ Cookie も対象だが、保持期間の短縮ではなく即時削除される",
+            "ファーストパーティ Cookie の保持期間が短縮され、再訪問の計測に影響する",
+            "ITP は広告計測にのみ影響し、アクセス解析ツールには影響しない"
+        ],
+        correct: 2,
+        formula: "ITP によって、JavaScript などが発行したファーストパーティ Cookie は、7日間（特定の条件下では24時間）を過ぎると自動的に削除されます。その結果、リピーターが新規ユーザーとして扱われるなど、ユーザーの継続的な追跡が困難になります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. ファーストパーティ Cookie も保持期間が短縮されるという影響を受けます。<br>・2. 即時削除ではなく、7日間（特定の条件下では24時間）の猶予期間があります。<br>・4. Google アナリティクスのようなアクセス解析ツールもファーストパーティ Cookie を利用するため、再訪問ユーザーの識別などで影響を受けます。"
+    },
+    {
+        ch: 4,
+        q: "あるメディアサイトの担当者が、記事の人気度を執筆者ごとに分析したいと考えています。Google アナリティクスの標準のディメンションだけではこの分析が難しいため、追加の設定を検討しています。この目的を達成するために、もっとも適切なものを選びなさい。",
+        a: [
+            "新しいデータストリームを執筆者ごとに作成して比較する",
+            "IP アドレスフィルタで執筆者の関係者アクセスを除外する",
+            "セカンダリディメンションで「ページタイトル」を選択し絞り込む",
+            "「執筆者名」をカスタムディメンションとして設定しデータを送る"
+        ],
+        correct: 3,
+        formula: "標準のディメンションにない独自の分析軸を追加したい場合は、カスタムディメンションを利用します。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. データストリームはウェブサイトやアプリといった測定元単位で作成するものであり、執筆者単位で作成するものではありません。<br>・2. IP アドレスフィルタは特定のアクセスを除外する機能であり、執筆者という分析軸は追加できません。<br>・3. 「ページタイトル」で絞り込んでも、誰が執筆したかの情報は得られないため、執筆者ごとの分析はできません。"
+    },
+    {
+        ch: 4,
+        q: "ある企業がプライバシー保護規制の強化に対応するため、アクセス解析の設定を見直しています。特に、意図せず個人を特定し得る情報を取得してしまうリスクを懸念しています。この状況で、もっとも優先して検討すべき対応を選びなさい。",
+        a: [
+            "IP アドレスを匿名化するか、取得しない設定に変更する",
+            "すべての Cookie の利用を停止し、セッション計測をやめる",
+            "サーバーログ方式に切り替えて、ユーザーを個別に識別できる情報を積極的に収集する",
+            "カスタムディメンションでユーザーの氏名を取得し管理を徹底する"
+        ],
+        correct: 0,
+        formula: "IP アドレスはほかの情報と組み合わせることで個人を特定できる可能性があり、個人情報として扱われる場合があります。プライバシー保護の観点から、IP アドレスを匿名化したり、そもそも取得・表示しない解析ツールを利用したりするという対応がもっとも適切です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. Cookie 利用の停止はプライバシー保護の一環ではありますが、セッション計測自体をやめるのは分析の根幹を揺るがすため、極端な対応になってしまいます。<br>・3. ユーザーを個別に識別できる情報を積極的に収集することは、プライバシー保護の強化という状況に逆行する対応です。<br>・4. 氏名などの明確な個人情報を収集することは、プライバシーリスクを著しく高める行為であり、避けるべきです。"
+    },
+    {
+        ch: 4,
+        q: "ある EC サイトでは、商品ページが多く閲覧されているものの、購入完了率は低いという課題がありました。このプロセスにおける離脱ポイントを特定し、改善策を検討するために、もっとも有効なデータ探索レポートを選びなさい。",
+        a: [
+            "ユーザーエクスプローラ",
+            "ファネルデータ探索",
+            "セグメントの重複",
+            "コホートデータ探索"
+        ],
+        correct: 1,
+        formula: "「ファネルデータ探索」では、「商品閲覧」→「カート追加」→「購入」といった一連のステップを可視化し、各ステップの完了率や離脱率を明らかにできます。これによって、どの段階でユーザーが多く離脱しているかを特定できるため、このケースの課題分析に最適です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. ユーザーエクスプローラは、個々のユーザーの行動をくわしく追跡する機能であり、全体の離脱傾向を把握するには不向きです。<br>・3. セグメントの重複は、異なるユーザーグループ間の重なりを見るもので、プロセス上の離脱分析には不向きです。<br>・4. コホートデータ探索は、特定の期間に獲得したユーザーの定着率などを分析するもので、離脱分析には不向きです。"
+    },
+    {
+        ch: 4,
+        q: "サイトリニューアル後、アクセス解析ツール上のセッション数が急増しました。しかし、直帰率が大幅に悪化し、平均エンゲージメント時間も極端に短い状況です。この状況から考えられる原因として、もっとも適切なものを選びなさい。",
+        a: [
+            "新しいデザインがユーザーに受け入れられなかった",
+            "サイトの表示速度が改善された",
+            "関係者やボットなど無効なトラフィックが計測されている",
+            "サーバーの処理能力が向上し多くのアクセスを処理できるようになった"
+        ],
+        correct: 2,
+        formula: "自社や関係者、あるいはクローラーやボットなどの無効なトラフィックは、すぐにサイトを離脱する傾向があります。そのため、これらのアクセスが計測に含まれると、セッション数を水増しする一方で、直帰率やエンゲージメント時間といった指標を大幅に悪化させる原因となります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. デザインや動線の問題も指標悪化の原因になり得ますが、「セッション数の急増」と「極端に短い平均エンゲージメント時間」という現象を同時に説明するには、人間以外のアクセスの可能性を疑うのが合理的です。<br>・2. サイト速度改善は通常「直帰率低下」「エンゲージメント向上」に結びつくため、設問の現象（直帰率悪化・平均エンゲージメント時間の短縮）とは正反対です。<br>・4. サーバーの能力向上はアクセス数増加を処理できる要因にはなりますが、直帰率やエンゲージメント時間の悪化を直接説明するものではありません。"
+    },
+    {
+        ch: 4,
+        q: "ある広告代理店が、複数の異なるウェブサイトを横断してユーザーを追跡し、関連性の高い広告を表示するリターゲティング広告を計画していますが、近年のブラウザによる追跡技術の規制強化を懸念しています。この広告で主に使用され、かつ規制が強化されている Cookie の種類として、もっとも適切なものを選びなさい。",
+        a: [
+            "複数サイトに埋め込まれた共通の第三者ドメインから発行され、横断的に利用されるサードパーティ Cookie",
+            "ユーザーが閲覧しているドメインから直接発行され、そのドメイン内で利用されるファーストパーティ Cookie",
+            "リターゲティング広告専用の Cookie（リタゲアド Cookie）",
+            "個人情報を匿名化して保存する Cookie"
+        ],
+        correct: 0,
+        formula: "サードパーティ Cookie は、ユーザーが閲覧しているページとは異なる第三者ドメイン（例：広告配信ネットワーク）から発行され、複数のサイト間で同一の Cookie を参照できる仕組みを持ちます。これによって、ユーザー行動を横断的に追跡し、リターゲティング広告などに活用されてきました。しかし、プライバシー保護の観点から主要ブラウザで規制が進み、利用が制限されつつあります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. ファーストパーティ Cookie は、閲覧中のドメインから発行され、そのドメイン外では参照できません。したがって、標準的な方法では複数サイトをまたぐユーザー追跡には利用できません。<br>・3. 「リタゲアド Cookie」という分類は存在しません。<br>・4. 匿名化データを Cookie に保存することは可能ですが、リターゲティング広告や規制強化の対象とは直接関係ありません。"
+    },
+    {
+        ch: 4,
+        q: "ある企業が Google 広告でセール告知、Meta 広告で新商品告知、メルマガで月次プロモーションを同時に実施しています。これらの施策の効果を Google アナリティクスで流入元別に正確に分析するための方法として、もっとも適切なものを選びなさい。",
+        a: [
+            "Google Search Console と連携して、流入キーワードを分析する",
+            "各施策専用のランディングページをそれぞれ作成し、ページごとに流入を比較する",
+            "各施策のリンク先 URL に、異なるキャンペーン名を指定した UTM パラメータを付与する",
+            "各施策の実施期間をずらして、期間ごとに成果を比較する"
+        ],
+        correct: 2,
+        formula: "UTM パラメータ（utm_source、utm_medium、utm_campaign など）を URL に付けることで、「どのウェブサイトから来たのか」「どの広告・メディアを経由したのか」を判別できます。これによって、施策ごとの効果を可視化し、次のマーケティング施策へとつなげられます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. Google Search Console 連携はオーガニック検索の分析に使うものであり、広告や SNS、メルマガ施策の分析には適しません。<br>・2. 専用ランディングページの作成も有効ですが、UTM パラメータがないとメルマガからの流入が「Direct」に分類されるなど、参照元を正確に特定できない場合があります。UTM パラメータのほうが標準的で正確です。<br>・4. 同時比較ができないので設問の趣旨に反しています。また、時期による外部要因の影響を受けるため、正確な効果の比較が困難になります。"
+    },
+    {
+        ch: 4,
+        q: "解析担当者が、10カ月前のキャンペーンで獲得したユーザーの行動を Google アナリティクスのデータ探索レポートで分析しようとしましたが、データが表示されませんでした。しかし、同期間の標準レポートでは集計データが確認できます。この現象の原因として、もっとも可能性の高いものを選びなさい。",
+        a: [
+            "探索レポートでの集計対象が特定条件のセグメントに限定されている",
+            "データのサンプリングが適用され、古いデータがレポートから省略されている",
+            "Google アナリティクスのシステム全体で障害が発生している",
+            "イベントデータ保持期間が初期設定のままになっている"
+        ],
+        correct: 3,
+        formula: "Google アナリティクスでは、イベントデータ保持期間に制限があり、初期設定は「2カ月」です。この設定はデータ探索レポートに影響し、設定期間より前のデータは分析できません。一方で、標準レポートにはこの設定が適用されないため、集計データは確認できます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・1. 探索レポートでは、条件を絞ったセグメントのみを表示することがありますが、設定によってすべてのデータが非表示になるわけではありません。<br>・2. サンプリングはデータを抽出して分析する機能であり、データがまったく表示されなくなる現象とは異なります。<br>・3. 標準レポートでデータが確認できているため、システム全体の障害とは考えにくいです。"
+    },
+    {
+        ch: 4,
+        q: "ある企業の分析担当者が、「新規ユーザーの初回訪問にもっとも貢献したチャネル」と、「既存ユーザーを含む今月の全セッションの流入チャネル」をそれぞれ分析したいと考えています。この 2 つの目的を達成するために、Google アナリティクスの集客レポートで確認すべきレポートの組み合わせとして、もっとも適切なものを選びなさい。",
+        a: [
+            "「ユーザー獲得レポート」と「トラフィック獲得レポート」をそれぞれ確認する",
+            "両方の分析を「イベントレポート」で行う",
+            "両方の分析を「ユーザー獲得レポート」で行う",
+            "「エンゲージメントレポート」でセカンダリディメンションを利用する"
+        ],
+        correct: 0,
+        formula: "「ユーザー獲得レポート」は、新規ユーザーがどこから初回訪問してきたかを確認するためのレポートです。一方、「トラフィック獲得レポート」はセッション単位の流入元を確認するためのレポートです。したがって、提示された 2 つの目的の分析は、これらのレポートをそれぞれ使い分けて行うのがもっとも適切です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br><br>・2. 「イベントレポート」には、Google アナリティクスで計測しているすべてのイベントが表示されます。新規ユーザーの初回訪問や今月の全セッションの流入チャネルの分析には不向きです。<br>・3. 「ユーザー獲得レポート」は新規ユーザーの初回訪問に焦点を当てているため、「既存ユーザーを含む全セッション」の流入元を正確に把握するには不向きです。<br>・4. 「エンゲージメントレポート」は主にユーザーのサイト内の行動を分析するためのレポートです。技術的にはセカンダリディメンションで流入元を確認することも可能ですが、集客の分析は専用の集客レポートで行うことを推奨します。"
+    },
+
+    //5章
+    {
+        "ch": 5,
+        "q": "クリック課金のオンライン広告で、ある改善施策を実施したところ、クリック率が大幅に改善しました。この結果から判断できることとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "コンバージョン率も必ず自動的に改善する",
+            "広告がユーザーに魅力的だといえる",
+            "サイトの滞在時間が延びたと判断できる",
+            "広告費が必ず削減できる"
+        ],
+        "correct": 1,
+        "formula": "クリック率は、広告の表示回数に対してクリックされた割合を示す指標です。クリック率が高い場合は、広告クリエイティブ（見出しや説明文、バナーなど）がユーザーの興味を引き、魅力的だったと判断できます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. クリック率が改善しても、リンク先のページに問題がある可能性もあり、自動的にコンバージョン率も改善するとは限りません。<br>・3. クリック後のサイト滞在時間は、リンク先のコンテンツの質やユーザーの期待との一致度によって決まるため、直接的な関係はありません。<br>・4. クリック課金の場合、クリック数が増えれば広告費は増加する可能性があるため、必ず削減されるとは言えません。"
+    },
+    {
+        "ch": 5,
+        "q": "SEOの目的について、もっとも適切なものを選びなさい。",
+        "a": [
+            "検索順位を1位にすることが最終目的である",
+            "広告費をゼロにすることが目的である",
+            "検索流入を増やし成果につなげることが目的である",
+            "競合サイトの順位を落とすことが目的である"
+        ],
+        "correct": 2,
+        "formula": "SEOの主な目的は、検索順位を高めることでサイトへの流入を増やし、最終的に商品の購入や問い合わせといったコンバージョン（成果）につなげることです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 順位を上げることはあくまで「手段」であり、最終目的ではありません。<br>・2. オーガニック検索は広告費がかかりませんが、それが目的ではありません。<br>・4. SEOは自社サイトの評価を高める活動であり、他社の順位を落とすことを目的とするものではありません。"
+    },
+    {
+        "ch": 5,
+        "q": "配信したメールマガジンの不達率（バウンス率）が非常に高いことが判明しました。この原因として、もっとも可能性が高いものを選びなさい。",
+        "a": [
+            "メールの件名に魅力がなかった",
+            "メール本文のリンクがわかりにくかった",
+            "配信リストに古いメールアドレスが多く含まれていた",
+            "リンク先のウェブサイトの表示が遅かった"
+        ],
+        "correct": 2,
+        "formula": "不達率（バウンス率）は、送信したメールが相手に届かなかった割合を示す指標です。宛先のメールアドレスが存在しない、あるいは無効になっているケースが主な原因です。そのため、リストに古いアドレスが多く含まれていると不達率は高くなります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 件名の魅力は開封率に影響します。<br>・2. 本文のわかりやすさはクリック率に影響します。<br>・4. サイト表示速度はコンバージョン率に影響します。"
+    },
+    {
+        "ch": 5,
+        "q": "ある企業が複数のオンライン広告施策を実施していました。広告担当者は「コンバージョンは、ほとんど検索広告で発生している」と話しています。この結果から検討すべきこととして、もっとも優先度の高いものを選びなさい。",
+        "a": [
+            "長期的にも成果が安定するはずの検索広告に依存していく方針を検討する",
+            "検索広告以外の予算をすべて削減する",
+            "ほかの広告の間接的な貢献があった可能性はないかを調べる",
+            "ディスプレイ広告は不要であったといえるので停止する"
+        ],
+        "correct": 2,
+        "formula": "ユーザーはコンバージョンに至るまでに、複数のチャネルに接触している可能性があります。最終的なコンバージョンが検索広告であっても、その前にSNS広告やディスプレイ広告をクリックして商品を知っていた、という「間接効果」の調査を検討すべきです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 単一チャネルへの依存はリスクが高く、検索需要の変化によって成果が不安定になる可能性があります。<br>・2, 4. 認知や比較検討の段階でほかの広告が貢献していた可能性を無視しており、停止するのは早計です。"
+    },
+    {
+        "ch": 5,
+        "q": "A社は新商品の認知度を短期間で高めたいと考えています。そのために、まず潜在層に広くリーチしたい場合、もっとも適切なチャネルを選びなさい。",
+        "a": [
+            "ディスプレイ広告",
+            "メールマガジン",
+            "オーガニック検索",
+            "検索広告"
+        ],
+        "correct": 0,
+        "formula": "ディスプレイ広告は、ウェブサイトやアプリの広告枠に表示され、まだ商品を知らない潜在層へのリーチや認知拡大に有効なチャネルです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・2. メールマガジンは既存顧客へのアプローチが中心です。<br>・3, 4. 検索エンジンを利用するユーザーはすでにニーズが顕在化しているため、潜在層へのリーチには限界があります。"
+    },
+    {
+        "ch": 5,
+        "q": "広告Aと広告Bを比較したところ、広告Aはクリック率が高くコンバージョン率が低い、広告Bはクリック率が低くコンバージョン率が高い結果でした。この状況から読み取れることとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "広告Bは広告費が高いといえる",
+            "広告Aは広告文の魅力が高い可能性がある",
+            "広告Aはランディングページが優れている",
+            "広告Bはクリック数が広告Aより多い"
+        ],
+        "correct": 1,
+        "formula": "クリック率は広告の魅力度を示す指標です。広告Aはクリック率が高いことから、広告文やデザインがユーザーの興味を引いた可能性が高いです。一方、コンバージョン率が低いのは、クリック後のページに課題がある可能性があります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 指標の高さと広告費の大小は直接関係ありません。<br>・3. 広告Aはコンバージョン率が低いため、ページに課題がある可能性が高いです。<br>・4. クリック数はインプレッション数との掛け合わせで決まるため、これだけでは判断できません。"
+    },
+    {
+        "ch": 5,
+        "q": "Google Search Consoleのデータを分析した結果、あるページの平均掲載順位は高いが、表示回数は少ない状況です。この原因として考えられることとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "検索する人が少ないキーワードである",
+            "ページの読み込み速度が遅い",
+            "メタディスクリプションが不適切な表現である",
+            "サイトの信頼性が低い"
+        ],
+        "correct": 0,
+        "formula": "表示回数は、検索結果にページが表示された回数です。平均掲載順位が高くても、そのキーワードの検索ボリューム（検索回数）が少なければ、表示回数は少なくなります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・2, 4. これらは順位を下げる要因にはなり得ますが、今回の「順位が高い」という前提には当てはまりません。<br>・3. メタディスクリプションは主にクリック率に影響する要因です。"
+    },
+    {
+        "ch": 5,
+        "q": "あるメールマガジンの開封率は高いものの、サイトへのリンクのクリック率が低い状況です。このときの改善策として、もっとも適切なものを選びなさい。",
+        "a": [
+            "メールの件名を変更する",
+            "配信リストを増やす",
+            "メール本文のリンクの訴求を強める",
+            "送信サーバーを変更する"
+        ],
+        "correct": 2,
+        "formula": "開封率が高いことは件名が魅力的であることを示します。一方でクリック率が低いのは、メール本文の内容や、リンクの配置、テキストの訴求力に課題がある可能性があります。よって、本文のリンクの訴求を強めることが適切な改善策となります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. すでに開封率は高いため優先度は低いです。<br>・2. リストを増やしてもクリック率の改善にはつながりません。<br>・4. サーバー変更は、主にメールが届かない（不達率が高い）場合に検討する施策です。"
+    },
+    {
+        "ch": 5,
+        "q": "Googleが重視するE-E-A-T（経験・専門性・権威性・信頼性）について、その対応に関する記述として、もっとも適切なものを選びなさい。",
+        "a": [
+            "YMYL領域以外のサイトでは、E-E-A-Tはまったく考慮されないため対策は不要である",
+            "記事に専門家のプロフィールを掲載すれば、ほかの要素にかかわらず検索順位は保証される",
+            "E-E-A-Tは被リンクの数のみで評価されるため、リンク獲得が唯一の対策である",
+            "E-E-A-Tは重要な要素だが、その強化だけで検索順位が決定されるわけではない"
+        ],
+        "correct": 3,
+        "formula": "E-E-A-Tはサイト品質評価の重要な要素ですが、検索順位はコンテンツの関連性、ユーザビリティなど多様な要因で決まります。したがって、E-E-A-Tの強化だけで順位が決定されるわけではありません。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. YMYL以外でも重要な品質指標です。<br>・2. プロフィール掲載は有効ですが、順位が保証されるわけではありません。<br>・3. 被リンク以外にも多くの評価基準があります。"
+    },
+    {
+        "ch": 5,
+        "q": "ECサイトを運営するA社では、広告評価のKPIにコンバージョン単価を用いていました。しかし、広告費を増やしても利益が伸び悩む状況にあります。そこでKPIを、コンバージョン単価からROAS（広告費用対効果）に変更することを検討しています。この状況に対する考察として、もっとも適切なものを選びなさい。",
+        "a": [
+            "ROASを用いれば、商品単価や利益率の違いを正確に反映できる",
+            "コンバージョン単価が低い広告は利益率が高いため、KPIを変更する必要はない",
+            "コンバージョン単価を改善してきた結果、低単価商品ばかりが売れ、利益を圧迫している可能性がある",
+            "ROASをKPIに設定すれば、コンバージョン単価を考慮する必要はなくなる"
+        ],
+        "correct": 2,
+        "formula": "コンバージョン単価の最適化だけを追求すると、コンバージョンしやすい低単価商品の販売比率が高まることがあり、結果として利益が伸び悩むことがあります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. ROASは売上ベースの指標であり、利益率を直接反映できるわけではありません。<br>・2. 低単価商品は利益率が低い場合もあり、一概には言えません。<br>・4. 目的によってコンバージョン単価も重要な指標です。"
+    },
+    {
+        "ch": 5,
+        "q": "生成AIをSEOコンテンツ作成に活用する際の注意点として、もっとも適切なものを選びなさい。",
+        "a": [
+            "生成AIが出力した文章は常に事実に基いているため、ファクトチェックは一切不要である",
+            "人間による編集は不要で、出力されたテキストをそのまま公開するのがもっとも効率的である",
+            "検索エンジンはAI生成コンテンツを識別できないため、品質を問わず大量生成することが有効である",
+            "生成AIの出力を参考にしつつ、最終的には人間による事実確認や独自の視点を追加することが重要である"
+        ],
+        "correct": 3,
+        "formula": "生成AIは誤った情報を生成する可能性（ハルシネーション）があるため、人間によるファクトチェックや編集、独自の視点の追加が不可欠です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1, 2. ファクトチェックや人間による編集は必須です。<br>・3. 検索エンジンはAI生成コンテンツの識別精度を高めており、低品質な大量生成は評価されません。"
+    },
+    {
+        "ch": 5,
+        "q": "コンバージョン獲得を目的としてオンライン広告を配信する場合の考え方として、もっとも適切なものを選びなさい。",
+        "a": [
+            "インプレッション数やクリック数は、コンバージョン数とまったく無関係なため分析は不要である",
+            "コンバージョン単価が目標内であれば、広告のクリック率が悪化しても問題はない",
+            "十分なコンバージョンを得るには、その手前のインプレッションやクリック数も重要である",
+            "コンバージョン数が増えるなら、広告費が無限に膨らんでも問題はない"
+        ],
+        "correct": 2,
+        "formula": "コンバージョンは広告の表示からクリック、サイト訪問といったプロセスを経て発生します。十分なコンバージョン数を集めるには、その前段階であるインプレッション数やクリック数が確保されているかを確認することが重要です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 重要なプロセスであり無関係ではありません。<br>・2. クリック率の悪化は広告の魅力低下を示し、将来的なコンバージョン減少につながります。<br>・4. 広告運用は投資利益率（ROI）を考慮すべきです。"
+    },
+    {
+        "ch": 5,
+        "q": "50,000件のリストにメールを配信したところ、不達率が20%でした。実際に届いたメールのうち、開封率が30%で、開封されたメールのクリック率が10%だった場合、クリック数は何件になるか、もっとも適切なものを選びなさい。",
+        "a": [
+            "1,200件",
+            "2,500件",
+            "3,000件",
+            "5,000件"
+        ],
+        "correct": 0,
+        "formula": "段階的に数値を計算します。<br>・配信数：50,000件 × (1 - 0.2) = 40,000件<br>・開封数：40,000件 × 0.3 = 12,000件<br>・クリック数：12,000件 × 0.1 = 1,200件<br>したがって、正解は1,200件です。"
+    },
+    {
+        "ch": 5,
+        "q": "あるメールマーケティング施策で、90,000件のメールを配信し、1,440件のクリック、72件のコンバージョンを獲得しました。このときの「メールマーケティングのコンバージョン率」（配信数に対するコンバージョン率）として、もっとも適切なものを選びなさい。",
+        "a": [
+            "5.00%",
+            "1.60%",
+            "0.12%",
+            "0.08%"
+        ],
+        "correct": 3,
+        "formula": "配信数に対するコンバージョン率の計算式は「コンバージョン数 ÷ 配信数 × 100」です。<br>72件 ÷ 90,000件 × 100 = 0.08%<br>したがって、正解は0.08%です。"
+    },
+    {
+        "ch": 5,
+        "q": "10万件のリストにメールを配信したところ、不達率が10%でした。受信箱に到達したメールのうち、開封率が20%だった場合の開封数として、もっとも適切なものを選びなさい。",
+        "a": [
+            "14,400件",
+            "16,000件",
+            "18,000件",
+            "20,000件"
+        ],
+        "correct": 2,
+        "formula": "段階的に数値を計算します。<br>・配信数：100,000件 × (1 - 0.1) = 90,000件<br>・開封数：90,000件 × 0.2 = 18,000件<br>したがって、正解は18,000件です。"
+    },
+    {
+        "ch": 5,
+        "q": "ある月の初めにメールのリスト数が20,000件でした。その月に新規で500件のリストが増加し、300件の解約がありました。この月のリスト成長率として、もっとも適切なものを選びなさい。",
+        "a": [
+            "1.0%",
+            "1.5%",
+            "2.5%",
+            "4.0%"
+        ],
+        "correct": 0,
+        "formula": "リスト成長率は「(リスト増加数 - 解約数) ÷ リスト数 × 100」で計算します。<br>(500件 - 300件) ÷ 20,000件 × 100 = 200件 ÷ 20,000件 × 100 = 1.0%<br>したがって、正解は1.0%です。"
+    },
+    {
+        "ch": 5,
+        "q": "ある高額な BtoB 商材を扱う企業が広告効果を分析したところ、検索広告のコンバージョン単価が良好な一方、ディスプレイ広告のコンバージョン単価は目標値を大幅に超えていました。しかし、コンバージョン経路をくわしく分析すると、多くの顧客が初回接触でディスプレイ広告に触れ、その後、時間をかけて比較検討し、最終的に検索広告経由でコンバージョンしていることが判明しました。この状況で、担当者が下すべき判断として、もっとも適切なものを選びなさい。",
+        "a": [
+            "コンバージョン単価が悪いディスプレイ広告の予算を大幅に削減し、費用対効果の高い検索広告に再配分する",
+            "初回接触の貢献は無視し、ディスプレイ広告は即時停止する",
+            "間接効果を考慮し、アトリビューションモデルの考え方を適用して再評価する",
+            "コンバージョン経路が複雑すぎるため、正確な効果測定は不可能と判断し、各広告に均等に予算を配分する"
+        ],
+        "correct": 2,
+        "formula": "BtoB商材などは検討期間が長く、複数のチャネルをまたいで意思決定されます。ディスプレイ広告が認知段階で重要な役割を果たしているため、アトリビューションモデルを用いて貢献度を再評価すべきです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1, 2. 単純にディスプレイ広告を削減・停止すると、検索広告のコンバージョン数も減少するリスクがあります。<br>・4. 効果測定は可能であり、諦めるべきではありません。"
+    },
+    {
+        "ch": 5,
+        "q": "ある金融情報サイトでは、Google のコアアップデート後にオーガニック検索からの流入が大幅に減少しました。Google Search Console で分析したところ、特に「資産運用 おすすめ」などの金融アドバイスに関連するキーワードで、平均掲載順位が軒並み下落していることがわかりました。サイトのコンテンツはキーワードに関連する詳細記事でしたが、誰がその記事を書いたのかという著者情報や、運営者情報が不明瞭な状態でした。この状況を改善するために、もっとも優先して取り組むべき施策を選びなさい。",
+        "a": [
+            "影響を受けたページに関して、似たような表現を繰り返し、文字数を現在の2倍以上に増やす",
+            "Google のコアアップデートによる順位変動は一時的な現象であるため、1カ月後には元に戻る可能性が高いので何もしないで待つ",
+            "順位下落を補うため、外部の低品質なディレクトリサイトへの登録を急いで行い、被リンクを大量に獲得する",
+            "専門家の監修を導入し、記事ごとに著者情報を明記するなど、サイト全体の E-E-A-T を強化する"
+        ],
+        "correct": 3,
+        "formula": "金融領域など YMYL (Your Money or Your Life) 分野では信頼性が重視されます。順位下落は E-E-A-T (経験・専門性・権威性・信頼性) の不足が要因と考えられるため、専門家の監修や著者情報の明記が最優先です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 質の低いコンテンツの量産は評価を下げます。<br>・2. 何もしなければ順位が戻る保証はありません。<br>・3. 低品質なリンクはペナルティのリスクを招きます。"
+    },
+    {
+        "ch": 5,
+        "q": "あるサブスクリプションサービスが広告 A と広告 B を実施しました。広告 A は顧客獲得コスト (CAC) が 10,000 円と低く、多くの新規顧客を獲得しましたが、広告 B は顧客獲得コスト 30,000 円と高い結果でした。しかし、その後の顧客行動を分析したところ、広告 B 経由の顧客は解約率が低く、顧客生涯価値 (LTV) が広告 A 経由の顧客の 4 倍になることが判明しました。このサービスの平均的な顧客獲得コストの目標値は顧客生涯価値の 3 分の 1 です。この状況で下すべき判断として、もっとも適切なものを選びなさい。",
+        "a": [
+            "短期的な獲得効率を最優先し、顧客獲得コストの高い広告 B の予算を削減して広告 A に集中する",
+            "長期的な事業収益性を重視し、優良顧客を連れてくる広告 B の予算を維持、または拡大を検討する",
+            "両キャンペーンとも目標未達の可能性があると判断し、すべての広告活動をいったん停止して原因を分析する",
+            "顧客生涯価値は不確定要素が多いため無視し、確実な指標である顧客獲得コストのみを基準に予算を最適化する"
+        ],
+        "correct": 1,
+        "formula": "広告は短期的な獲得コストだけでなく、長期的な収益性（LTV）で判断する必要があります。広告Bはコストこそ高いものの、LTVが広告Aの4倍あり収益性が高いため、予算の維持・拡大を検討するのが適切です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1, 4. 短期指標のみに固執すると、事業全体の収益性を最大化できません。<br>・3. 高収益の広告を停止するのは損失です。"
+    },
+    {
+        "ch": 5,
+        "q": "ある情報サイトは「〇〇 やり方」といった多くの Know クエリで長年高い検索順位を維持してきました。しかし、ここ数カ月でこれらのキーワードからのオーガニック検索流入数が減少傾向にあります。順位自体に大きな変動はないものの、実際の検索結果画面を確認すると、検索結果の最上部に Google の AI 概要 (AIO) が表示され、ユーザーの質問に対する直接的な回答が要約されていることが多くなっていました。この状況に関するもっとも的確な分析を選びなさい。",
+        "a": [
+            "検索順位は維持できているため、トラフィック減少は季節的な要因にすぎず、何もしせずに静観すべきである",
+            "AI 概要表示によってユーザーがサイトを訪問せずに課題解決しており、ゼロクリック検索が増加している可能性を考慮すべきである",
+            "サイトのコンテンツ品質が低下したと Google に判断され、トラフィックのみが減少する特殊なペナルティを受けた可能性が高い",
+            "従来の SEO はもはや完全に無意味になったと判断し、すべてのマーケティングリソースを SNS 広告に移行すべきである"
+        ],
+        "correct": 1,
+        "formula": "AI概要（AIO）により検索結果上で回答が得られると、ユーザーがリンクをクリックせず離脱する「ゼロクリック検索」が増えます。順位が維持されているのに流入が減っている場合、この影響を強く受けていると分析するのが的確です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 構造変化という外部要因を考慮すべきです。<br>・3. ペナルティの根拠がありません。<br>・4. SEOが完全に無意味になったわけではありません。"
+    },
+    
+    //6章
+        {
+        "ch": 6,
+        "q": "アンケート回答者 200人のうち、推奨者が 30人、批判者が 50人でした。このときのNPS（ネット・プロモーター・スコア）として、もっとも適切なものを選びなさい。",
+        "a": [
+        "-10",
+        "-20",
+        "-25",
+        "-40"
+        ],
+        "correct": 0,
+        "formula": "NPSは「推奨者の割合(%) - 批判者の割合(%)」で算出します。<br>(30 ÷ 200 × 100) - (50 ÷ 200 × 100) = 15 - 25 = -10"
+    },
+    {
+        "ch": 6,
+        "q": "Xの投稿が 20,000回表示され、エンゲージメントの総数（クリック、返信、いいね！などの合計）が 800でした。この投稿のエンゲージメント率として、もっとも適切なものを選びなさい。",
+        "a": [
+        "0.4%",
+        "2.5%",
+        "4%",
+        "8%"
+        ],
+        "correct": 2,
+        "formula": "エンゲージメント率は「エンゲージメント総数 ÷ インプレッション数 × 100」で算出します。<br>800 ÷ 20,000 × 100 = 4%"
+    },
+    {
+        "ch": 6,
+        "q": "Facebook投稿のリーチ数が 5,000で、エンゲージメントの総数（いいね！、コメント、クリックなどの合計）が 250でした。この投稿のエンゲージメント率として、もっとも適切なものを選びなさい。",
+        "a": [
+        "2%",
+        "5%",
+        "10%",
+        "20%"
+        ],
+        "correct": 1,
+        "formula": "Facebookのエンゲージメント率は「エンゲージメント総数 ÷ リーチ数 × 100」で算出します。<br>250 ÷ 5,000 × 100 = 5%"
+    },
+    {
+        "ch": 6,
+        "q": "TikTok動画の再生回数が 50,000回で、エンゲージメントの総数（いいね！、コメント、シェアの合計）が 1,500でした。この動画のエンゲージメント率として、もっとも適切なものを選びなさい。",
+        "a": [
+        "30%",
+        "15%",
+        "5%",
+        "3%"
+        ],
+        "correct": 3,
+        "formula": "TikTokのエンゲージメント率は「エンゲージメント総数 ÷ 再生回数 × 100」で算出します。<br>1,500 ÷ 50,000 × 100 = 3%"
+    },
+    {
+        "ch": 6,
+        "q": "ある企業が動画広告を配信した結果、広告を見た人は見ていない人に比べて、その企業名を検索する割合が高まりました。この現象として、もっとも適切なものを選びなさい。",
+        "a": [
+        "ブランドリフト",
+        "サーチリフト",
+        "アシストコンバージョン",
+        "NPS"
+        ],
+        "correct": 1,
+        "formula": "広告などの認知施策によって、ブランド名やサービス名のキーワードでのオーガニック検索が増加することを「サーチリフト」といいます。"
+    },
+    {
+        "ch": 6,
+        "q": "ユーザーがバナー広告を見ましたがクリックはせず、翌日そのバナー広告を思い出してサイトを直接訪問し商品を購入しました。このコンバージョンの種類として、もっとも適切なものを選びなさい。",
+        "a": [
+        "アシストコンバージョン",
+        "マイクロコンバージョン",
+        "データドリブンコンバージョン",
+        "ビュースルーコンバージョン"
+        ],
+        "correct": 3,
+        "formula": "バナー広告をクリックせず、あとから別の流入経路でサイトを訪れてコンバージョンに至った場合を「ビュースルーコンバージョン」と呼びます。"
+    },
+    {
+        "ch": 6,
+        "q": "あるカフェが写真映えする新商品を発売したところ、多くの来店客が自発的にInstagramに感想や写真を投稿しました。このユーザーによる投稿を指す用語として、もっとも適切なものを選びなさい。",
+        "a": [
+        "UGC",
+        "デジタルPR",
+        "ネイティブ広告",
+        "アクティブサポート"
+        ],
+        "correct": 0,
+        "formula": "UGC(User Generated Content)は、ユーザー自身が自発的に投稿するコンテンツを指します。"
+    },
+    {
+        "ch": 6,
+        "q": "ユーザーがソーシャルメディア広告、検索広告、メルマガの順に接触し購入しました。この成果の100%を、最初に接触したソーシャルメディア広告に割り当てる評価モデルとして、もっとも適切なものを選びなさい。",
+        "a": [
+        "ラストクリックアトリビューション",
+        "線形アトリビューション",
+        "ファーストクリックアトリビューション",
+        "接点ベースアトリビューション"
+        ],
+        "correct": 2,
+        "formula": "ファーストクリックアトリビューションは、ユーザーが最初に接触したチャネルにすべての評価を与えるモデルです。"
+    },
+    {
+        "ch": 6,
+        "q": "ある企業アカウントはフォロワー数が 10万人と多いものの、各投稿のいいね！やコメントが少なく、エンゲージメント率が業界平均を大きく下回っています。この状況の分析として、もっとも適切なものを選びなさい。",
+        "a": [
+        "フォロワー数が多いため、エンゲージメント率の低さは問題にならない",
+        "フォロワーの多くが、投稿内容に関心がない可能性がある",
+        "フォロワー獲得キャンペーンの成功は、エンゲージメント率にも直接つながっている",
+        "エンゲージメント率が低いので、アカウントは失敗である"
+        ],
+        "correct": 1,
+        "formula": "フォロワー数が多くてもエンゲージメント率が低い場合、フォロワーの属性と発信コンテンツのミスマッチが考えられます。"
+    },
+    {
+        "ch": 6,
+        "q": "ラストクリックモデルでアトリビューション分析を行った結果、ディスプレイ広告からのコンバージョンは 0件でした。このことから、ディスプレイ広告の貢献度はまったくないと判断し、広告出稿を停止することにしました。この判断に対する解釈として、もっとも適切なものを選びなさい。",
+        "a": [
+        "コスト削減につながるため、合理的な判断である",
+        "ラストクリックモデルで0だとしても、認知段階で貢献している可能性がある",
+        "コンバージョンがない広告は、すべて停止すべきである",
+        "ラストクリックモデルで効果が見られない広告は、短期的には効果がないと考えられる"
+        ],
+        "correct": 1,
+        "formula": "ラストクリックモデルはコンバージョン直前の接点のみを評価するため、認知拡大に貢献するチャネルを過小評価しがちです。ディスプレイ広告は初期段階や間接効果で貢献している可能性があるため、停止は早計です。"
+    },
+    {
+        "ch": 6,
+        "q": "あるECサイトがNPS調査を実施したところ、競合A社よりも高いスコアを記録しました。この結果を受け、担当者は「当社の顧客満足度は競合A社より高く、短期的な売上も必ず上回るだろう」と報告しました。この報告内容に関して、もっとも適切なものを選びなさい。",
+        "a": [
+            "NPSは売上と直結するため、報告内容は正しいといえる",
+            "NPSは回答者の個人的気分で決まるだけの数値であり、マーケティングではまったく利用できない",
+            "競合よりスコアが高いので、サービスに問題はないと判断できる",
+            "NPSは推奨意向を示す指標であり、直接的な売上を保証しない"
+        ],
+        "correct": 3,
+        "formula": "NPSは顧客のロイヤルティや「他者への推奨意向」を測る指標であり、中長期的な成長との相関は期待されますが、短期的な売上を直接的な保証するものではありません 。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 売上と直結するというのは不適切です。<br>・2. マーケティングで利用できないというのは極端な解釈です。<br>・3. 批判者や中立者は存在するため、問題がないと判断するのは不適切です。"
+    },
+    {
+        "ch": 6,
+        "q": "ある化粧品会社が、特定の肌質を持つ層をターゲットにした新商品を発売します。商品のPRのため、担当者はフォロワー数が100万人を超える著名なインフルエンサーの起用を検討しています。この選定方針に関して、もっとも適切なものを選びなさい。",
+        "a": [
+            "影響力がもっとも大きく、認知度拡大に最適な人選である",
+            "フォロワーが多いため、高いエンゲージメントが保証される",
+            "フォロワー数だけでなく、ブランドとの親和性を重視すべきである",
+            "ステルスマーケティング対策として、PR表記は任意である"
+        ],
+        "correct": 2,
+        "formula": "インフルエンサーの選定では、フォロワーの多さだけでなく、エンゲージメント率や投稿スタイル、フォロワーとの信頼関係など、ターゲットとの親和性を重視することが成功の鍵となります 。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. ターゲットとの親和性が低ければ最適とはいえず、量だけで判断するのは適切ではありません。<br>・2. フォロワー数とエンゲージメント率は必ずしも比例しません。<br>・4. PR表記は不可欠であり、任意ではありません。"
+    },
+    {
+        "ch": 6,
+        "q": "BtoBのITソリューション企業が、潜在顧客である企業の担当者との関係構築を目指しており、業界の最新動向や導入事例などを長文でくわしく解説したり、オンラインセミナーの告知などを行ったりして信頼性を高めたいと考えています。この場合に主軸として活用するソーシャルメディアとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "動画コンテンツに特化しているYouTube",
+            "実名登録制で、ビジネス用途の利用者が多いFacebook",
+            "写真や動画でのビジュアル訴求に特化しているInstagram",
+            "短尺動画コンテンツで、若年層に人気のTikTok"
+        ],
+        "correct": 1,
+        "formula": "Facebookは実名登録制で信頼性があり、ビジネス目的の利用者も多いプラットフォームです。長文投稿やイベント告知機能も充実しているため、BtoB企業が専門的な内容で信頼関係を築く目的に適しています 。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 長文での解説には不向きです。<br>・3. BtoBの専門的な長文コンテンツとの親和性は低いです。<br>・4. BtoBの信頼性構築という目的とは特性が異なります。"
+    },
+    {
+        "ch": 6,
+        "q": "あるFacebookページの投稿データの計測結果は以下のとおりでした。「投稿A：リーチ数10万、投稿クリック数20」「投稿B：リーチ数5,000、投稿クリック数250」。このデータから考えられる改善策として、もっとも適切なものを選びなさい。",
+        "a": [
+            "投稿Bのコンテンツが質が高いと仮定を立て、リーチ拡大を図る",
+            "投稿Aはリーチが多いため、成功した投稿と判断する",
+            "投稿Bはクリック率が高くても、リーチが少ないので評価できない",
+            "クリック数が少ないため、両投稿とも中止すべきである"
+        ],
+        "correct": 0,
+        "formula": "投稿Bはリーチ数が少ないにもかかわらず多くのクリック数を獲得しており、コンテンツの質や訴求力が高いと推測できます。したがって、質の高いコンテンツをさらに多くの人に届けるリーチ拡大を図るのが適切な改善策です 。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・2. ユーザーの行動を喚起できていないため、成功と判断するのは適切ではありません。<br>・3. クリック率の高さを無視し、評価できないと断定するのは不適切です。<br>・4. それぞれの成果と課題を読み解き次につなげることが重要であり、両方の中止は極端です。"
+    },
+    {
+        "ch": 6,
+        "q": "ある食品メーカーがインフルエンサーに新商品を提供し、Instagramでの紹介を依頼します。ステルスマーケティング規制を遵守し、ユーザーからの信頼を損なわないための対応として、もっとも適切なものを選びなさい。",
+        "a": [
+            "投稿文に「#PR」や「#広告」などのハッシュタグを必ず含めてもらう",
+            "広告と気付かれないよう、インフルエンサー個人の感想として投稿を依頼する",
+            "投稿内容は企業の意図どおりになるように、セリフや感想を細かく指定する",
+            "ユーザーからの信頼を得るため、インフルエンサーに「企業案件ではなく純粋なレビュー」として発信してもらう"
+        ],
+        "correct": 0,
+        "formula": "広告であることを明示しない投稿は規制対象となるため、「#PR」や「#広告」などを明記し、企業案件であることを伝える必要があります 。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・2. 広告であることを隠す行為はステルスマーケティングに該当します。<br>・3. 細かすぎる指定は不自然な投稿になり逆効果です。<br>・4. 意図的に広告性を隠す行為であり、ステルスマーケティングに該当します。"
+    },
+    {
+        "ch": 6,
+        "q": "あるファッションブランドが、SNSでのユーザー投稿（UGC）を起点としたマーケティング戦略を検討しています。ユーザーが自分で見つけたUGCに「いいね！」をし、そこからSNS上で商品を検索し、さらにブランド名を検索エンジンで指名検索して購入に至り、その体験を拡散するという循環を理想としています。この考え方にもっとも近い消費者行動モデルとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "SIPSモデル",
+            "ULSSASモデル",
+            "AISASモデル",
+            "DECAXモデル"
+        ],
+        "correct": 1,
+        "formula": "ULSSASモデルは、UGCを起点とし、Like（いいね！）→Search1（ソーシャルメディア検索）→Search2（指名検索）→Action（購買）→Spread（拡散）という、ソーシャルメディア時代の循環型の購買行動プロセスを表しています 。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. SIPSは共感・確認・参加・共有のモデルです。<br>・3. AISASは注意・興味・検索・行動・共有のモデルです。<br>・4. DECAXは発見・関係構築・確認・行動・体験の共有モデルです。"
+    },
+    {
+        "ch": 6,
+        "q": "ある高級家具メーカーの商材には、購買までに顧客の検討期間が数か月に及ぶことがあるという特徴があります。ラストクリックアトリビューションで評価しているため、認知獲得に貢献しているソーシャルメディア広告の評価が著しく低く、予算削減の対象となっています。この状況を改善し、各チャネルの貢献度をさらに実態に即して評価するために導入すべきアトリビューションモデルとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "接点ごとの役割や影響度にかかわらず同じ重みを与える単純でわかりやすい線形アトリビューションを導入する",
+            "コンバージョンに近い接点ほど貢献度が高いと評価する減衰アトリビューションを導入し、最終的な購買決定に影響を与えた施策を特定する",
+            "最初の接点であるソーシャルメディア広告の価値を正しく評価するため、すべての貢献を最初のチャネルに割り当てるファーストクリックアトリビューションを導入する",
+            "認知獲得の「最初の接点」と購買決定の「最後の接点」の両方を重視する接点ベースアトリビューションを導入し、中間の接点も含め複合的に評価する"
+        ],
+        "correct": 3,
+        "formula": "接点ベースアトリビューションは、最初の接点と最後の接点に高い評価を与えつつ中間の接点も評価するため、検討期間が長く複雑なカスタマージャーニー全体をバランス良く評価するのにもっとも適しています 。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 認知施策と購買直前施策の重みを区別できず、実態に即した評価には不十分です。<br>・2. 検討期間が長い商材の初期認知段階が引き続き過小評価される可能性が高いです。<br>・3. 最終的な購買を後押ししたチャネルの貢献が評価されなくなります。"
+    },
+    {
+        "ch": 6,
+        "q": "ある生活家電メーカーのソーシャルメディアは、複数名のチームで運用されており、投稿のトーンや返信のスタイルに一貫性がないことが課題となっています。今後、次期製品の開発に活かすため、ソーシャルメディア上のユーザーの声を積極的に収集・分析する「ソーシャルリスニング」を強化する方針です。この方針を成功させ、チーム運用における課題も同時に解決するための戦略的で包括的なアプローチとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "各担当者がそれぞれ独自の判断でソーシャルメディア上のユーザーに返信し、結果も個人単位で記録・分析する",
+            "ソーシャルリスニングツールを導入し、特定のキーワードを含む投稿を自動収集・分析することに特化し、ユーザーとの直接対話は行わない",
+            "まず運用企画書でコミュニケーション方針を明文化し、アカウントのペルソナを統一する。そのうえで、ソーシャルリスニングで得た意見に対し方針に沿った対話を行う",
+            "ポジティブな意見を寄せてくれたユーザーにのみ、アクティブサポートで積極的に返信し、ブランドのファンとの関係構築を最優先する"
+        ],
+        "correct": 2,
+        "formula": "複数名で運用する場合、まずコミュニケーション方針をドキュメント化し、アカウントのペルソナを統一することが不可欠です。そのうえで方針に沿った対話を行うことで、一貫性を保ちながら効果的にユーザーインサイトを収集できます 。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 課題を悪化させる可能性があります。<br>・2. ツールを使うだけでは「一貫性がない」という課題解決には至りません。<br>・4. 製品改善につながる貴重なフィードバックを見逃すことになり、ソーシャルリスニングの目的を十分達成しているとは言えません 。"
+    },
+    {
+        "ch": 6,
+        "q": "ある食品メーカーがInstagramで展開したレシピ紹介キャンペーンでは、ウェブサイトへの直接のクリック数は少なかったものの、「保存数」が通常の投稿の5倍、「コメント数」も3倍と高いエンゲージメントを記録し、リーチ・インプレッションも伸びました。経営層からは、直接的な売上貢献が不明瞭であるとして、キャンペーンの評価について説明を求められています。このキャンペーンの価値を、間接効果の観点から説明する根拠として、もっとも適切なものを選びなさい。",
+        "a": [
+            "高い「保存数」はユーザーが後日見返すという明確な利用意図の表れであり、将来的な購買につながる深い興味関心を示していると説明する",
+            "クリック数やリーチ・インプレッションが伸びたことだけを根拠に「キャンペーンは売上に直結して成功した」と説明する",
+            "高いエンゲージメントはInstagramのアルゴリズムに評価されるため、次の投稿から自動的にクリック数が増加し、売上が改善されると説明する",
+            "コメント数が3倍だったため、顧客満足度が向上してキャンペーンは成功したと説明する"
+        ],
+        "correct": 0,
+        "formula": "「保存」は「あとで見返したい」という深い興味関心を示す指標であり、将来的な購買やブランドへのロイヤルティ向上につながる重要な間接効果としてキャンペーンの価値を説明できます 。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・2. 前提と矛盾しており、リーチ等の増加だけで売上直結と断定するのは不十分です。<br>・3. 自動的にクリック数が増加するという保証はなく、客観的な根拠に欠けます。<br>・4. コメント数だけで顧客満足度が向上したとは言い切れません 。"
+    },
+    {
+        "ch": 6,
+        "q": "あるBtoB企業が、高額な専門ソフトウェアへのお問い合わせ（コンバージョン）を目的とし、業界専門メディアに顧客の成功事例を紹介する記事広告（ネイティブ広告）を掲載しました。この広告から自社サイトへの流入は多いものの、最終目標である「お問い合わせ」に至った件数はごくわずかでした。そのため、広告の費用対効果が低いと問題視されています。この広告施策の真の価値を評価し、貢献度を可視化するための分析アプローチとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "広告のクリック数やサイトへの流入セッション数だけを根拠に、「施策は成功した」と結論付ける",
+            "問い合わせをしなかった流入ユーザーに対し、強力なリターゲティング広告を配信し、再度コンバージョンを促すことで施策効果の改善を図る",
+            "「資料請求」や「価格表の閲覧」をマイクロコンバージョンとして設定し計測する。さらに、アシストコンバージョンを分析し、のちのコンバージョンへの貢献度を評価する",
+            "広告からの流入ユーザーの「再来訪率」を最重要指標とする。再来訪率が高ければ、エンゲージメントの深化を示しており、施策は成功と判断する"
+        ],
+        "correct": 2,
+        "formula": "検討期間が長いBtoB商材では中間目標である「マイクロコンバージョン」を達成できたかを評価することが重要です。さらにアシストコンバージョンを分析することで、直接的な成果だけでは見えない間接効果を定量的に示せます 。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. クリック数等だけでは施策の成功とは言えません。<br>・2. リターゲティング広告は分析アプローチではなく次の施策案です。<br>・4. 再来訪率だけで成功と判断するのは不十分な分析アプローチです 。"
+    },
+
+    //7章
+    {
+        "ch": 7,
+        "q": "オウンドメディアはほかのメディアと比較して、企業にとって重要な特徴を持っています。その特徴として、もっとも適切なものを選びなさい。",
+        "a": [
+            "短期的な集客効果がもっとも高いメディアである",
+            "費用をかけずにすぐに始められるメディアである",
+            "自社で自由にコントロールしやすいメディアである",
+            "一度作成すれば更新が不要なメディアである"
+        ],
+        "correct": 2,
+        "formula": "オウンドメディアは、企業が自社で所有・管理するため、デザインや掲載情報、コミュニケーション方法などを自由に決定・運用できるコントロールのしやすさが最大の特徴です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 短期的な効果は広告などのペイドメディアのほうが高い傾向があるため、不適切です。オウンドメディアは中長期的な集客やブランド価値向上を目指します。<br>・1. 制作や運用にはコストがかかるため、不適切です。<br>・3. 一度作って終わりではなく、中長期的な視点での運用や改善が重要であるため、不適切です。"
+    },
+    {
+        "ch": 7,
+        "q": "ウェブサイトの直帰率が高い場合、必ずしもページの品質が低いとは限りません。その理由として、もっとも適切なものを選びなさい。",
+        "a": [
+            "2ページ目を見て直帰することもあるから",
+            "ユーザーが情報を得て満足した結果だから",
+            "直帰率はサイト評価にまったく影響しないから",
+            "ページの表示速度が速い証拠だから"
+        ],
+        "correct": 1,
+        "formula": "ブログ記事や情報提供系のページでは、ユーザーが求める情報を効率的に得られた結果として直帰することがあるため、直帰率が高いことが一概に問題とは言えません。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 直帰は最初の1ページだけを見て離脱することを指すため、2ページ目へ遷移した時点で直帰扱いにはなりません。<br>・2. ページの目的によっては直帰率が重要な指標となる場合があります。<br>・3. 表示速度が速い証拠にはなりません。むしろ表示速度が遅いと直帰率が上がる傾向があります。"
+    },
+    {
+        "ch": 7,
+        "q": "LPO（ランディングページ最適化）を実施する重要な目的として、もっとも適切なものを選びなさい。",
+        "a": [
+            "ウェブサイト全体のページビュー数を増やすことである",
+            "検索結果での表示順位を上げることである",
+            "ページの滞在時間を長くすることである",
+            "コンバージョン率を高めることである"
+        ],
+        "correct": 3,
+        "formula": "LPO（ランディングページ最適化）は、ウェブサイトの目的である申し込みや商品購入などのコンバージョン率を高めるための手法です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. サイト全体のページビュー数の増加がLPOの直接の目的ではありません。<br>・1. 検索結果での表示順位を上げるのはSEOの目的であり、LPOの直接の目的ではありません。<br>・2. ページの滞在時間を長くすることはコンバージョン率向上のための要素の1つではありますが、目的そのものではありません。"
+    },
+    {
+        "ch": 7,
+        "q": "A/Bテストを効果的に実施するための基本的な考え方として、もっとも適切なものを選びなさい。",
+        "a": [
+            "多くの要素を一度に変更して効率を上げるべきである",
+            "担当者の好みでデザインAとBを決定するべきである",
+            "一度に変更する要素は1つに絞るのが原則である",
+            "テスト期間は短いほど正確なデータが取れる"
+        ],
+        "correct": 2,
+        "formula": "A/Bテストでは、一度に複数の要素を同時に変更すると、どの変更が結果に寄与したのか特定できなくなるため、原則として一度に1つの要素のみを検証します。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 多くの要素を一度に変更すると、どの要素が成果に影響したかわからなくなるため、不適切です。<br>・1. データに基づいた仮説を立てるべきであり、主観で決めるのは不適切です。<br>・3. 曜日や時間帯による変動や十分なサンプル数の確保を考慮する必要があるため、テスト期間が短すぎるとデータが偏りやすく、不適切です。"
+    },
+    {
+        "ch": 7,
+        "q": "あるページのページビュー数は多いものの、平均エンゲージメント時間が短い状況です。この状況から考えられることとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "多くのユーザーが満足している",
+            "コンテンツがユーザーの期待に合っていない",
+            "サイトのサーバーが高速である",
+            "コンバージョン率が非常に高い"
+        ],
+        "correct": 1,
+        "formula": "ページビュー数は多いのに平均エンゲージメント時間が短い場合、多くの人に見られているが、コンテンツの内容が期待に合っていない、あるいはレイアウトやデザインがわかりにくい可能性が考えられます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. エンゲージメント時間が短いことから、満足しているとは考えにくいため、不適切です。<br>・2. サーバー速度とエンゲージメント時間には直接の関係はありません。<br>・3. コンテンツが期待に合っていない状況からは、高いコンバージョン率は期待しづらいため、不適切です。"
+    },
+    {
+        "ch": 7,
+        "q": "ある申し込みフォームで、いくつかの必須項目を必須入力の記号「*」で示していますが、ユーザーが必須と認識できずにエラーが多発しているようです。この改善策として、もっとも適切なものを選びなさい。",
+        "a": [
+            "すべての項目を必須入力に統一する",
+            "記号だけでなく「必須」とテキスト表示する",
+            "エラーメッセージの色を濃くする",
+            "フォームの見た目のデザインだけを新しくする"
+        ],
+        "correct": 1,
+        "formula": "ユーザーが一目で必須・任意項目を判別できるよう、記号だけでなく「必須」とテキストで明記することが重要です。これにより、ユーザーの必須項目の見落としを防ぎます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. すべての項目を必須にすると、不要な情報まで入力させることになり、かえってユーザーの負担を増やしてしまい、離脱の原因となります。<br>・2. エラーメッセージの表示方法の改善も大切ですが、エラーが起きる前の段階で、ユーザーが迷わないようにすることが根本的な解決策です。<br>・3. デザインの刷新は、必須項目がわかりにくいという具体的な課題の直接的な解決策にはなりません。"
+    },
+    {
+        "ch": 7,
+        "q": "公開から1年が経過したブログ記事の解析をしたところ、検索結果での表示回数は多いものの、クリック率が低い状態でした。クリック数を増やすための改善策として、もっとも適切なものを選びなさい。",
+        "a": [
+            "記事を削除する",
+            "記事本文のリライトを行う",
+            "タイトルやディスクリプションを見直す",
+            "内部リンクを増やす"
+        ],
+        "correct": 2,
+        "formula": "検索結果の表示回数が多いのにクリック率が低い場合、タイトルやメタディスクリプションがユーザーの興味を引いていない、または検索意図とのズレがある可能性が示唆されます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 記事を削除してもクリック数は増えないため、不適切です。<br>・1. リライトは検索順位を上げることや、滞在時間やエンゲージメント率などの改善を目的として行います。設問のケースではすでに検索結果の表示回数は多いため、リライトの優先順位は低いです。<br>・3. 内部リンクを増やすのはサイト内回遊率を上げるための施策であり、検索結果のクリック率改善には直接つながりません。"
+    },
+    {
+        "ch": 7,
+        "q": "ランディングページのヒートマップ分析で、スクロール到達率がページの30%地点で急激に低下していました。この状況でまず確認すべきこととして、もっとも適切なものを選びなさい。",
+        "a": [
+            "コンバージョンしたユーザーの数",
+            "ページの読み込み速度",
+            "サイト全体の直帰率",
+            "ページの30%地点のコンテンツの内容"
+        ],
+        "correct": 3,
+        "formula": "スクロールヒートマップで、ユーザーがページのどこで離脱することが多いのかを把握できます。多くのユーザーが特定の箇所でスクロールを止めてしまう場合、その部分にユーザーがストレスを感じる要因や離脱につながる原因があるかもしれません。コンテンツの構成や配置の見直しが必要です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0, 1, 2. いずれも重要な指標ですが、「特定の場所で離脱する」という課題の直接的な原因を探るためには、まずその場所のコンテンツを確認することが最優先です。"
+    },
+    {
+        "ch": 7,
+        "q": "あるウェブ広告キャンペーンを実施した結果、ウェブサイトのセッション数は前月比で50%増加しましたが、ユニークユーザー数はほぼ横ばいでした。この状況から推測されることとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "新規ユーザーの獲得が非常にうまくいっている",
+            "既存ユーザー（リピーター）の訪問頻度が増加した",
+            "広告のクリック単価が大幅に下落した",
+            "ウェブサイトのページ表示速度が改善された"
+        ],
+        "correct": 1,
+        "formula": "ユニークユーザー数（実際の訪問人数）が変わらずにセッション数（訪問回数）が増加した場合、同じユーザーが何度も訪問していることを意味します。したがって、リピーターの訪問頻度が増えたと解釈できます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 新規ユーザーが増えればユニークユーザーも増加するため、不適切です。<br>・2. 広告のクリック単価は広告の成果を示す指標であり、サイト内の行動指標から直接把握することはできません。<br>・3. 表示速度が速くなったことと、ユニークユーザー数が横ばいであることの因果関係はありません。"
+    },
+    {
+        "ch": 7,
+        "q": "会員登録のプロセスが「トップページ→規約同意ページ→情報入力ページ→完了ページ」の 4 段階あるサイトがあります。ファネル分析の結果、情報入力ページの離脱率が特に高いことが判明しました。考えられる原因として、もっとも適切なものを選びなさい。",
+        "a": [
+            "トップページのデザインが魅力的でない",
+            "利用規約の文章が長すぎる",
+            "フォームの入力項目が多すぎる",
+            "完了ページに次のアクションへの動線がない"
+        ],
+        "correct": 2,
+        "formula": "情報入力フォームの途中でユーザーが離脱してしまう原因として、入力項目が多すぎること、説明がわかりにくいこと、入力条件が過度に厳しいことなどが挙げられます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. トップページの課題であれば、そのページの離脱率が高くなります。<br>・1. 規約同意ページの課題であれば、そのページの離脱率が高くなります。<br>・3. 完了ページに到達したあ後の課題であり、フォーム入力中の離脱原因ではありません。"
+    },
+    {
+        "ch": 7,
+        "q": "あるランディングページをヒートマップで分析しています。コンバージョンしたユーザーとコンバージョンしなかったユーザーでセグメント別に比較したところ、コンバージョンしたユーザーはページ中盤の「導入事例」セクションを熟読している傾向がありました。この分析結果から考えられる改善施策として、もっとも適切なものを選びなさい。",
+        "a": [
+            "「導入事例」セクションを削除する",
+            "「導入事例」セクションをページ上部に移動させる",
+            "コンバージョンしなかったユーザーにのみ広告を再配信する",
+            "サイト全体のフォントサイズを大きくする"
+        ],
+        "correct": 1,
+        "formula": "ヒートマップはセグメントごとに比較することで、ユーザー行動についてさらに多くの気付きを得られます。コンバージョンしたユーザーが特定のコンテンツを熟読している場合、そのコンテンツがコンバージョンの重要な後押しとなっている可能性があります。そのコンテンツをさらに多くのユーザーに見てもらうために上部に移動させるのは有効な改善策です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. コンバージョンに貢献している可能性のあるコンテンツを削除するのは不適切です。<br>・2. 広告の再配信はコンバージョンの改善にはなり得ますが、今回の分析結果から導かれるもっとも的確な施策とはいえません。<br>・3. フォントサイズを大きくするのはページ全体の改善にはなり得ますが、今回の分析結果から導かれるもっとも的確な施策とはいえません。"
+    },
+    {
+        "ch": 7,
+        "q": "BtoB サイトのミクロ解析で、製品 X を利用中の既存顧客 A 社からのアクセスが増え、A 社が製品 X のサポートページと、未契約の製品 Y の技術情報ページを繰り返し閲覧していることが判明しました。営業担当への情報共有として、もっとも適切なものを選びなさい。",
+        "a": [
+            "A 社は製品 X の操作方法を完全に習得しているため、追加のサポートは不要である",
+            "A 社で製品 Y への関心が高まっている可能性がある",
+            "A 社の競合他社が情報収集している可能性がある",
+            "A 社からのアクセスは偶然であり、特に意味はない"
+        ],
+        "correct": 1,
+        "formula": "ミクロ解析によって、企業ごとの閲覧ページから隠れたニーズや興味関心を推測し、営業活動に活かせます。未契約製品の技術情報ページを閲覧していることから、その製品への関心が高まっていると考えるのが妥当です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 製品 X のサポートページも繰り返し閲覧していることから、操作方法を完全に習得しているとは断言できません。<br>・2. A 社からのアクセスと特定できているため、不適切です。<br>・3. 繰り返し閲覧しているという行動から、なんらかの意図があると考えるのがウェブ解析の基本です。"
+    },
+    {
+        "ch": 7,
+        "q": "オウンドメディアの SEO 評価を向上させるため、低品質なコンテンツを整理する施策が検討されています。特定の記事コンテンツを「削除」する施策の実施方法として、もっとも適切なものを選びなさい。",
+        "a": [
+            "アクセスが極端に少ないページはサイト評価を一律に下げるため、サイト内を巡回して見つけしだい、即座に削除するのが効果的な SEO である",
+            "Google はコンテンツの量を評価するため、一度公開した記事はたとえアクセスがなくても、削除せずに残しておくべきである",
+            "削除はリスクがまったくない施策なので、時間のかかるリライトや統合よりも常に優先して行い、サイトを軽量化するべきである",
+            "長期にわたりアクセスがなく、リライトや統合による改善も見込めない場合に検討するが、その際は削除対象 URL から関連ページへ 301 リダイレクトを設定することが望ましい"
+        ],
+        "correct": 3,
+        "formula": "コンテンツの削除は、リライトや統合で対処できない場合に検討します。削除を行う場合は、ユーザーの利便性を損なわず、元のページのリンク評価をより多く引き継ぐために、関連性の高い既存ページへ 301 リダイレクトを設定することが推奨されます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 「即座に」という点が不適切です。なぜアクセスがないのかを分析し、リライトや統合の可能性を検討したうえで行うべきであり、慎重さが求められます。<br>・1. 低品質なコンテンツが多数存在するとサイト全体の評価を下げる可能性があるため、必ずしも残しておくべきではありません。<br>・2. 削除はリスクがないわけではありません。また、トラフィックやリンク資産の損失につながるリスクがあるため、「常に優先」は不適切です。"
+    },
+    {
+        "ch": 7,
+        "q": "ミクロ解析は個々のユーザー行動を深く理解するために有効な手法ですが、そのデータの解釈には注意が必要です。Cookie を利用してユーザーを判別するミクロ解析ツールで得られるデータと、実際のユーザー行動の関係性について、もっとも適切なものを選びなさい。",
+        "a": [
+            "サードパーティ Cookie を利用するため、ユーザーが PC とスマートフォンで異なるブラウザを使っても、それらを横断して同一人物として正確に追跡できる",
+            "IP アドレスからユーザーの組織名だけでなく個人名まで特定できるため、問い合わせ前のユーザーの役職や決裁権限を完全に把握したうえで営業活動ができる",
+            "ユーザーの閲覧経路や滞在時間は、そのときの心理状態や思考を誤差なく 100% 反映した客観的な事実データとして取り扱うべきである",
+            "同一人物でも PC とスマートフォンでは別のユーザーとして記録されたり、ブラウザの設定によっては訪問のたびに別ユーザーと見なされたりする可能性がある"
+        ],
+        "correct": 3,
+        "formula": "多くのミクロ解析ツールでは Cookie を使用してユーザーを判別しているため、同一人物でも PC とスマートフォンでは別ユーザーと見なされることがあります。また、ブラウザのセキュリティ設定によっては訪問のたびに別ユーザーとして記録される場合もあり、閲覧実態とアクセスログデータには差異が生じる可能性があります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 異なるデバイスやブラウザ間の Cookie 情報は共有されないため、同一人物として追跡することは困難です。<br>・1. IP アドレスから特定できるのは基本的に組織情報までであり、個人名や役職までを特定することはできません。<br>・2. データはあくまで行動の結果であり、その背景にある心理や思考は推測に留まります。誤差なく反映していると断定するのは不適切です。"
+    },
+    {
+        "ch": 7,
+        "q": "ランディングページの A/B テストを実施し、2 週間のテスト期間でパターン B がパターン A よりコンバージョン率が 0.1 ポイント高いという結果が出ました。この結果を受けた次のアクションとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "わずかでもコンバージョン率が高いほうがビジネス機会の損失を防ぐため、テスト結果の詳細な分析は行わず、即座にパターン B を本採用すべきである",
+            "コンバージョン率の差がごくわずかなので、データは参考に留め、最終的にはチームメンバーや担当役員の好みなど、定性的な判断でどちらを採用するか決めるべきである",
+            "そのコンバージョン率の差が単なる偶然によるものではないかを確認するため、統計的有意性を評価する必要があり、有意な差でなければ結論は保留すべきである",
+            "正確な結論を得るためには最低でも数カ月のテスト期間が必要なため、コンバージョン率の差が優位になるまでテストを無期限に延長すべきである"
+        ],
+        "correct": 2,
+        "formula": "A/B テストの結果が単なる偶然ではなく、統計的に信頼できるものであるかを示す「統計的有意性」を確認することが重要です。単にコンバージョン率が高いほうを選ぶのではなく、その差が統計的に有意な差であるかを評価し、判断する必要があります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 偶然の差である可能性を無視しているため、不適切です。<br>・1. 定性的な判断によるのは、データに基づいた意思決定というウェブ解析の基本から外れるため、不適切です。<br>・3. テストを無期限に延長するのは非効率です。事前に必要なサンプルサイズを計算し、適切な期間でテストを行うべきです。"
+    },
+    {
+        "ch": 7,
+        "q": "近年、消費者の購買プロセスが SNS や複数のデバイスを介するなど複雑化したため、「ファネル分析は古い」といわれることがあります。しかし、現代のデジタルマーケティングでもファネル分析が依然として重要な手法である理由として、もっとも適切なものを選びなさい。",
+        "a": [
+            "購買プロセスは多様化したが、顧客が商品を認知してから購入に至るまでの各段階で、どこにボトルネックがあるのかを定量的に把握するうえで今も有効だから",
+            "オフラインの行動も含めたすべての顧客接点を網羅的に分析し、顧客生涯価値（LTV）を直接的に算出できる万能な手法だから",
+            "一度ファネルの各段階と KPI を設定すれば、市場やユーザーが変化しても KPI を変更する必要がなく、定点観測に最適なフレームワークだから",
+            "複雑化したユーザー行動のすべてを 1 つの図で完全にモデル化し、個々のユーザーの行動を正確に予測できる唯一のフレームワークだから"
+        ],
+        "correct": 0,
+        "formula": "現代のマーケティングでもファネル分析の重要性は失われていません。ファネル分析を用いることで、「どの段階で顧客が離脱しているのか」を定量的に把握でき、購買プロセス全体のどこに課題があるのかを効率的に発見できます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. ファネル分析は主にウェブサイト上の行動を対象としており、顧客生涯価値（LTV）の直接的な算出手法ではありません。<br>・2. 市場やユーザーの変化に合わせて KPI やファネルの定義を見を見直す必要があるため、不適切です。<br>・3. ファネル分析はあくまで単純化したモデルであり、複雑な行動すべてをモデル化するものではありません。"
+    },
+    {
+        "ch": 7,
+        "q": "あるオウンドメディアの記事 A は、オーガニック検索からの流入が多く、Google Search Console で見ると特定のキーワードでの表示回数も検索順位も高い状態です。しかし、Google アナリティクスで分析すると、この記事の平均エンゲージメント時間が極端に短く、この記事を起点としたサイト内の回遊もほとんど発生していません。この状況から導かれる仮説とそれに基づく改善施策として、もっとも適切なものを選びなさい。",
+        "a": [
+            "検索順位が高く流入も多いため、この記事は成功していると判断し、特に改善は行わず現状維持とするのが最善である",
+            "エンゲージメント時間が短いのはユーザーがすぐに情報を得て満足した証拠であるため、記事内にアフィリエイト広告を追加して収益化を図るべきである",
+            "ユーザーの検索意図と記事のコンテンツ内容にズレがあり、ユーザーが期待した情報が得られていない可能性が高いため、検索クエリを再分析し、記事のリライトを行うべきである",
+            "サイト内回遊が発生しないのはサイト構造の問題であるため、この記事からサイト内のすべてのページへのリンクを網羅的に設置するべきである"
+        ],
+        "correct": 2,
+        "formula": "特定の流入元からのユーザーの直帰率が高い（この場合は回遊が少ない）、エンゲージメント時間が短いといった状況は、そのチャネルからの流入ユーザーが求めている情報とランディングページの内容にズレがある可能性を示唆します。このようなコンテンツはリライトの対象となり、検索ニーズを再調査して情報の網羅性や可読性を高める改善が有効です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 平均エンゲージメント時間が短く、回遊も少ないため、成功しているとはいえません。<br>・1. ユーザーが満足した可能性はあるものの、エンゲージメント時間が極端に短い場合は期待外れだった可能性が高く、安易な判断は危険です。<br>・3. 無関係なページへのリンクを大量に設置するとユーザーの利便性を損なうため、不適切です。内部リンクは関連性の高いページ同士をつなぐのが基本です。"
+    },
+    {
+        "ch": 7,
+        "q": "ある BtoC サービスの会員登録フォームにおいて、ファネル分析の結果、フォームページの離脱率が 85% と非常に高いことが判明しました。そこで EFO ツールを導入して詳細を分析したところ、「メールアドレス（確認用）」と「パスワード（半角英数記号 8 文字以上）」の項目で特にエラー発生率と入力時間が突出していることがわかりました。この状況を改善するための施策として、もっとも効果的なものを選びなさい。",
+        "a": [
+            "確認用メールアドレス入力欄を廃止し、パスワード入力欄の近くに入力規則を明記するとともに、リアルタイムでエラーを提示する",
+            "入力項目をさらに増やしてユーザー情報を詳細に取得し、エラーメッセージは送信ボタンを押したあとにまとめて表示する",
+            "フォームのデザインのみを最新のトレンドに合わせて変更し、入力項目数やエラー表示の仕様は現状維持とする",
+            "フォーム入力ページから離脱しようとしたユーザー全員に、「今なら 10% オフ」というクーポンをポップアップで表示する"
+        ],
+        "correct": 0,
+        "formula": "フォームの離脱率が高い原因として、入力項目の多さやエラー表示の不親切さが挙げられます。具体的な改善策として、不要な項目（例：確認用入力欄）の削減、入力規則の明記、リアルタイムでのエラー提示、半角・全角の自動変換などが有効です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 入力項目を増やすことでユーザーの負担が増加してしまい、問題をさらに悪化させる可能性が高い施策です。<br>・2. 根本的な原因である入力のストレスを解決していないため、効果は高くないと考えられます。<br>・3. 離脱防止策の 1 つですが、入力フォーム自体の使いにくさが原因の場合、根本解決にはならず、かえってユーザー体験を損なう可能性もあります。"
+    },
+    {
+        "ch": 7,
+        "q": "ある化粧品のランディングページでヒートマップ分析を行った結果、ファーストビューの下あたりでの離脱が多く、多くのユーザーがページ中盤までスクロールしていないことがわかりました。一方で、コンバージョンしたユーザーの行動をセグメントして見ると、彼らの多くはページ下部にある「愛用者の声」のセクションまで到達し、熟読している傾向がありました。この分析結果に基づき、コンバージョン率改善の仮説を立て、A/B テストで検証する計画として、もっとも適切なものを選びなさい。",
+        "a": [
+            "「デザイン全体が悪い」と仮説を立て、キャッチコピー、メイン画像、ボタンの色、レイアウトのすべてを一度に変更した B パターンを作成してテストする",
+            "「愛用者の声が信頼性を高めコンバージョンを後押ししているが、多くのユーザーに届いていない」と仮説を立て、A パターン（現行）と B パターン（「愛用者の声」をファーストビュー直下に移動）でテストを実施する",
+            "ヒートマップの結果は一部のユーザーの行動にすぎないと判断し、ランディングページは変更せずに広告のターゲティング精度を高める施策のみに注力する",
+            "「ファーストビューの情報が不足している」と仮説を立て、ファーストビューに製品の成分や開発経緯に関する詳細なテキスト情報を大量に追加した B パターンでテストする"
+        ],
+        "correct": 1,
+        "formula": "ヒートマップ分析でコンバージョンユーザーの特徴的な行動が見られた場合、それがコンバージョンの重要な要因であるという仮説を立てることが妥当です。この仮説に基づき、その要因となるコンテンツ（愛用者の声）をより目立つ位置に移動させるという具体的な改善策を A/B テストで検証するのは、LPO の基本的な手法の 1 つです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 一度に複数の要素を変更しているため、何が成果に影響したのかを特定できず、有効な検証になりません。<br>・2. データに基づいた改善機会を放棄しているため、不適切です。<br>・3. ファーストビューの直帰率が高い状況でさらに情報を詰め込むと、ユーザーの離脱を助長する可能性があるため、慎重になるべきです。"
+    },
+    {
+        "ch": 7,
+        "q": "ある BtoB 企業がウェブサイトのマクロ解析を行ったところ、サイト全体のコンバージョン率が目標未達であり、特に「導入事例」ページの離脱率が高いことが課題として特定されました。次に、コンバージョンに至った特定のユーザー A の行動をミクロ解析したところ、製品情報ページを複数閲覧したあと、導入事例ページを訪問し、その後サポート（FAQ）ページを閲覧してから問い合わせフォームに進んでいることが判明しました。この 2 つの分析結果から導き出される改善仮説として、もっとも適切なものを選びなさい。",
+        "a": [
+            "ユーザー A の行動は極めて特殊な例外の行動であるため、サイト改善の参考にはせず、導入事例ページはニーズがないと判断して削除すべきである",
+            "サイト全体のデザインと情報構造に根本的な問題があるため、個別ページ改善ではなく、即座に全面的なウェブサイトリニューアルを計画すべきである",
+            "コンバージョン率が低い根本原因は広告の質にあると考えられるため、サイト内の改善は後回しにし、広告文やターゲティングの見直しを最優先で行うべきである",
+            "導入事例を読んだユーザーは具体的な疑問を持っており、次のアクションとしてサポート情報を探している可能性があるため、導入事例ページから関連 FAQ への内部リンクを強化すべきである"
+        ],
+        "correct": 3,
+        "formula": "マクロ解析で全体の課題（「導入事例」ページの離脱率の高さ）を把握し、ミクロ解析でコンバージョンユーザーの行動（導入事例→サポート→問い合わせ）を参考にすることで、改善のヒントが得られます。離脱率が高いページとコンバージョンユーザーが経由したページをつなぐことで、離脱を防ぎ、コンバージョンへの経路をスムーズにするという仮説が立てられます。内部リンクの最適化は、ユーザーの回遊を促し、課題解決につながる有効な施策です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. コンバージョンユーザーの行動は改善のヒントとなる重要なデータであり、例外として切り捨てるのは早計です。<br>・1. 分析結果からさらに具体的で低コストな改善策が考えられるのに、いきなり大規模なリニューアルを結論付けるのは論理的根拠が不足しています。<br>・2. サイト内に明確な課題（高い離脱率）が見つかっているにもかかわらず、それを無視して外部要因にのみ原因を求めるのは不適切です。"
+    }, 
+
+    //8章
+    {
+        "ch": 8,
+        "q": "ウェブ解析士がレポートを作成する際の根本的な目的として、もっとも適切なものを選びなさい。",
+        "a": [
+            "データを正確に報告すること",
+            "読み手の行動を促すこと",
+            "多数の指標を網羅すること",
+            "高度な分析結果を提示すること"
+        ],
+        "correct": 1,
+        "formula": "レポートの目的は、関係者の意思決定を促し、具体的な行動に導くことにあります。レポートでは、単に数値を報告するだけではなく、解析結果を整理・解釈し、関係者に対して「何が起きたか」「なぜそれが起きたか」「今後何をすべきか」を伝えます。それによって、読み手の意思決定や施策実行といった行動につなげる役割を果たします。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. データの正確な報告は重要ですが、それは目的ではなく手段です。<br>・2. 多数の指標を網羅しても、読み手が行動できなければ意味がありません。<br>・3. 高度な分析結果の提示は自己満足に陥る可能性があり、レポートの目的ではありません。"
+    },
+    {
+        "ch": 8,
+        "q": "データをわかりやすく見せるグラフの作成方法について、もっとも適切なものを選びなさい。",
+        "a": [
+            "見栄えを良くするため立体グラフを使う",
+            "X軸・Y軸などの目盛りやラベルは省略する",
+            "不要な文字装飾や補助線は極力減らす",
+            "できるだけ多くの情報を盛り込む"
+        ],
+        "correct": 2,
+        "formula": "グラフ作成の原則はシンプルにすることであり、余計な色や線、文字装飾は極力使わないほうがメッセージは伝わりやすくなります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 立体グラフは見栄えはするものの、正確な比較が難しくなるため使用を避けるべきです。<br>・1. X軸やY軸などの重要な目盛りを省略すると、データがわかりづくなってしまいます。<br>・3. 情報を盛り込みすぎると、重要なポイントが伝わりにくくなります。"
+    },
+    {
+        "ch": 8,
+        "q": "経営層へレポートを報告する際の伝え方について、もっとも適切なものを選びなさい。",
+        "a": [
+            "細かなデータ値を1つひとつ読み上げて説明する",
+            "データの羅列を中心に行う",
+            "Google アナリティクスによる分析の過程をすべて報告する",
+            "まず事業目標（KGI）の達成状況を伝える"
+        ],
+        "correct": 3,
+        "formula": "経営層は事業全体への影響やKGIに関心があるので、「商品購入率が改善し、月間売上が約50万円アップしています」といった重要な結果を報告の冒頭で伝えます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 細かな数値を読み上げても要点が伝わらず、経営層の意思決定に役立たない可能性が高いです。<br>・1. データの羅列では、何が重要なのかが伝わらず、行動につながりません。<br>・2. 経営層は詳細な分析過程よりも、結論とビジネスインパクトに関心があります。"
+    },
+    {
+        "ch": 8,
+        "q": "レポート作成を効率的に進めるための最初のステップについて、もっとも適切なものを選びなさい。",
+        "a": [
+            "まず目的や伝えるべきことを明確にする",
+            "すぐにデータ分析から始める",
+            "きれいなグラフ作成から始める",
+            "ページ数やボリュームを最初に決める"
+        ],
+        "correct": 0,
+        "formula": "レポート作成においてもっとも重要なのは、まず「何のために、誰に、何を伝えるのか」という目的や構成を明確にすることです。これが不明確だと、分析や文章作成が効率的に進まず、伝えたいメッセージもぶれてしまいます。そのため、最初のステップは企画・構想段階としてこれを明確にします。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 目的が不明確なまま分析を始めると、手戻りが増えて非効率です。<br>・2. グラフ作成はあとの工程で行うものであり、最初に注力すべきことではありません。<br>・3. 分量を基準にすると中身の質が犠牲になり、目的に沿ったレポートになりません。"
+    },
+    {
+        "ch": 8,
+        "q": "あるウェブ解析士が、レポート冒頭の「エグゼクティブサマリー」を作成しようとしています。多忙な経営層が短時間で全体像を理解できるよう、含めるべき情報として、もっとも適切なものを選びなさい。",
+        "a": [
+            "詳細な分析手法と使用したデータの詳細",
+            "長文の個人的な意見や感想",
+            "分析期間や主要な結果とネクストアクション",
+            "レポート作成の背景と目的の詳細"
+        ],
+        "correct": 2,
+        "formula": "エグゼクティブサマリーは、レポート冒頭で主要な結果、重要な発見、ネクストアクションなどを簡潔にまとめるものであり、読み手が限られた時間で全体を把握することを目的としているため、多忙な経営層が短時間で全体像を理解できます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 分析手法や使用データの詳細は、エグゼクティブサマリーではなく詳細パートで説明すべき内容です。<br>・1. 個人的な意見や感想は経営層にとって判断材料にはならず、エグゼクティブサマリーとしては不適切です。<br>・3. 背景や目的は重要ですが、エグゼクティブサマリーでは詳細に触れず、ごく簡潔に記載するにとどめます。"
+    },
+    {
+        "ch": 8,
+        "q": "あるECサイトの月間売上推移を、過去1年間分報告することになりました。グラフでわかりやすく表現しようとしたときに使用すべきグラフの種類として、もっとも適切なものを選びなさい。",
+        "a": [
+            "円グラフ",
+            "折れ線グラフ",
+            "散布図",
+            "レーダーチャート"
+        ],
+        "correct": 1,
+        "formula": "折れ線グラフは、時間の経過による変化（推移）を示すのにもっとも適したグラフです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 円グラフは、全体の構成比率を示すのに使います。<br>・2. 散布図は、2つのデータの相関関係を見るのに使います。<br>・3. レーダーチャートは、複数項目のバランスを比較するのに使います。"
+    },
+    {
+        "ch": 8,
+        "q": "サイト訪問者を分類する際、MECE（モレなく、ダブりなく）の考え方を用いました。その分類として、もっとも適切なものを選びなさい。",
+        "a": [
+            "新規ユーザーとリピーター",
+            "若者と関東在住者",
+            "PCユーザーと男性ユーザー",
+            "オンライン広告経由とSNS広告経由"
+        ],
+        "correct": 0,
+        "formula": "サイト訪問者は必ず「新規」か「リピーター」のどちらかに分類され、両方に属することはないため、「モレなく、ダブりなく」の状態が成立しています。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 関東在住の若者は「若者」と「関東在住者」の両方に該当するため「ダブり」が生じ、また高齢者や関東以外の地域在住者は分類されず「モレ」が発生します。<br>・2. PCを利用する男性は「PCユーザー」と「男性ユーザー」の両方に該当するため「ダブり」が生じ、スマートフォンを利用する女性などは分類されず「モレ」が発生します。<br>・3. SNS広告はオンライン広告に含まれるため「ダブり」が生じ、さらにオンライン広告以外の流入は分類されず「モレ」が発生します。"
+    },
+    {
+        "ch": 8,
+        "q": "チーム内で日々の主要KPIの進捗をリアルタイムに共有し、状況を素早く把握したいと考えています。報告手段として、もっとも適切なものを選びなさい。",
+        "a": [
+            "詳細なPDF形式のレポート",
+            "会議での口頭報告",
+            "週次メールでKPIをまとめて報告",
+            "KPIをまとめたLooker Studioなどのダッシュボード"
+        ],
+        "correct": 3,
+        "formula": "ダッシュボードは、日常的な主要KPIの進捗確認や、関係者間でのリアルタイムな状況共有に適した形式です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 詳細なPDF形式のレポートは作成に時間がかかり、リアルタイム性にも欠けます。<br>・1. 会議は特定の時間にしか開催できず、日々のリアルタイムな共有には不向きです。<br>・2. 週に一度のメールでの報告はリアルタイムな状況変化を追うには適しません。"
+    },
+    {
+        "ch": 8,
+        "q": "レポート作成者はデータとその解釈に対して責任を負います。このデータの解釈に関する考え方として、もっとも適切なものを選びなさい。",
+        "a": [
+            "データは客観的なので解釈は常に1つに定まるものである",
+            "解釈は複数あり得るため、解釈軸の選択理由も説明する責任がある",
+            "読み手の期待や望みに合わせて解釈を調整して提示する",
+            "解釈よりも、数値を正確に記載することにのみ責任を負う"
+        ],
+        "correct": 1,
+        "formula": "同じデータでも、見る角度や比較対象によって結論は変わり得るため、レポート作成者はビジネス状況に最適な解釈軸を選び、選択理由も含めて説明する責任があります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. データが客観的でも、期間設定や比較対象の選び方で解釈は変わるため、必ずしも1つに定まるとは限りません。<br>・2. 読み手の望みに合わせると、客観性が失われ、誤った結論につながるおそれがあります。<br>・3. 数値の正確性に加え、その数値をどう解釈し、何を提案するかまでがレポート作成者の責任の範囲です。"
+    },
+    {
+        "ch": 8,
+        "q": "ウェブサイトの改善策を提案するレポートにおいて、問題点の指摘だけで終わらせず、具体的な改善案まで提示することが求められます。この理由として、もっとも適切なものを選びなさい。",
+        "a": [
+            "改善案がないと、レポートのページ数が足りなくなるため",
+            "問題点だけでは、読み手が次に何をすべきか判断できないため",
+            "改善案を提示することで、レポートの作成費用を高く請求できるため",
+            "改善案の提示はウェブ解析士の義務として法律で定められているため"
+        ],
+        "correct": 1,
+        "formula": "レポーティングの目的は「読み手の行動を促すこと」です。問題点を指摘するだけでなく、具体的な改善案（ネクストアクション）まで提示することで、読み手は迷わずに次の施策へ移ることができます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. ページ数の確保は本質的な理由ではありません。<br>・2. 費用の請求を高くすることを目的とするのは不適切です。<br>・3. 法律で定められているわけではありません。"
+    },
+    {
+        "ch": 8,
+        "q": "レポート内で使用する用語の解説について、もっとも適切なものを選びなさい。",
+        "a": [
+            "専門用語は、読み手の知識レベルに関わらず、すべて解説を省略する",
+            "専門用語は、読み手の知識レベルに関わらず、すべて詳細に解説する",
+            "読み手の知識レベルに合わせて、必要な用語のみ注記や用語集で解説する",
+            "専門用語は一切使わず、すべて一般的な言葉に置き換えて記載する"
+        ],
+        "correct": 2,
+        "formula": "レポートは読み手が理解できなければ意味がありません。経営層、現場の担当者など、読み手の知識レベルに合わせて、必要と思われる専門用語に対して注記を入れたり、巻末に用語集をつけたりするのが適切です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 知識のない読み手が理解できなくなってしまいます。<br>・1. 知識のある読み手にとっては、不要な情報が多くなり読みづらくなります。<br>・3. すべてを一般用語に置き換えると、かえって表現が冗長になったり、正確な意味が伝わらなくなったりするビジネス上のデメリットがあります。"
+    },
+    {
+        "ch": 8,
+        "q": "レポートの「見出し」の付け方について、もっとも適切なものを選びなさい。",
+        "a": [
+            "「セッション数について」のように、対象データ名のみを記載する",
+            "「セッション数は前月比15%増」のように、主要な結果や事実がわかるようにする",
+            "読み手の興味をひくために、データとは関係のない誇大な表現を使う",
+            "すべての見出しを「考察1」「考察2」のように一律にする"
+        ],
+        "correct": 1,
+        "formula": "見出しを見ただけで、そのページやセクションで何が言いたいのか（結果や事実）が伝わるように工夫することが重要です。これにより、忙しい読み手でも短時間で要点を把握できます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 対象データ名だけでは、増えたのか減ったのかといった重要な結果が伝わりません。<br>・2. ビジネスレポートにおいて、データと乖離した誇大表現は信頼性を損ねます。<br>・3. 一律の見出しでは、中身をすべて読み込まなければ内容が判断できず、不親切です。"
+    },
+    {
+        "ch": 8,
+        "q": "定量的データ（数値データ）と定性的データ（ユーザーの声など）の組み合わせ方として、もっとも適切なものを選びなさい。",
+        "a": [
+            "定量的データのみでレポートを構成し、定性的データは一切排除する",
+            "定性的データのみでレポートを構成し、定量的データは一切排除する",
+            "定量的データで全体の傾向（何が起きたか）を把握し、定性的データでその背景や理由（なぜ起きたか）を補完する",
+            "両者のデータに矛盾がある場合は、定性的データを優先して定量的データを書き換える"
+        ],
+        "correct": 2,
+        "formula": "レポーティングにおいては、アクセス解析などの定量的データで「どこで、何が起きているか」という事実を突き止め、ユーザーインタビューやアンケートなどの定性的データで「なぜそうなったのか」というユーザーの心理や理由を補完することで、より説得力のある深い分析と提案が可能になります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0、1. 片方のデータだけでは、事象の表面しか捉えられない、あるいは客観性に欠けるレポートになってしまいます。<br>・3. データの改ざんは絶対に行ってはなりません。矛盾がある場合は、分析の切り口を見直すか、新たな調査が必要です。"
+    },
+    {
+        "ch": 8,
+        "q": "レポートの「定期報告」と「スポット報告（臨時報告）」の使い分けとして、もっとも適切なものを選びなさい。",
+        "a": [
+            "定期報告は毎週行い、スポット報告は行う必要がない",
+            "定期報告で全体の定点観測（健康診断）を行い、スポット報告で特定の課題や施策の効果を深く分析（精密検査）する",
+            "定期報告では詳細な分析を提示し、スポット報告では簡易的な数値のみを報告する",
+            "定期報告とスポット報告の内容はすべて同じにする"
+        ],
+        "correct": 1,
+        "formula": "定期報告は、週次や月次などで決まった指標を追いかけ、サイトの「健康状態」を把握するために行います。一方、スポット報告は、サイトのリニューアルや特定のキャンペーン、あるいは急激な数値の変動など、特定のテーマに対して深掘りした「精密検査」を行うために使い分けます。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 大きな課題の発見時や施策実施後には、スポット報告が不可欠です。<br>・2. むしろ定期報告を定型化（自動化など）して簡潔にし、スポット報告で深い分析を行うのが一般的です。<br>・3. 目的が異なるため、内容を同じにするのは不適切です。"
+    },
+    {
+        "ch": 8,
+        "q": "レポートに掲載するデータにグラフや表を用いる理由として、もっとも適切なものを選びなさい。",
+        "a": [
+            "テキストだけのレポートよりも、見た目が華やかで豪華に見えるため",
+            "データの数値そのものを隠し、大まかな印象だけを伝えるため",
+            "データの傾向や異常値、比較結果を、視覚的に素早く直感的に理解させるため",
+            "グラフや表を多用することで、レポートの作成時間を引き延ばすため"
+        ],
+        "correct": 2,
+        "formula": "グラフや表は、大量の数値データの羅列からでは読み取りにくい「変化のトレンド」「他との比較」「異常な値の突出」などを、読み手にストレスなく一瞬で理解してもらうための強力な視覚ツールです。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 見た目の華やかさは本質的な目的ではありません。<br>・1. データを隠すためではなく、データをわかりやすく開示するために使います。<br>・3. 業務の効率化に反する理由は不適切です。"
+    },
+    {
+        "ch": 8,
+        "q": "レポートにおける「考察（インサイト）」と「事実（データ）」の扱い方として、もっとも適切なものを選びなさい。",
+        "a": [
+            "「考察」と「事実」を明確に区別し、どこまでがデータで、どこからが解析士の意見かをわかるようにする",
+            "説得力を増すために、「考察」と「事実」をあえて混ぜて記載する",
+            "「考察」は主観的なものなのでレポートには記載せず、「事実」のみを記載する",
+            "「事実」は退屈なので省略し、解析士の「考察」のみでレポートを構成する"
+        ],
+        "correct": 0,
+        "formula": "レポートにおいて「データとしての事実（例：コンバージョン数が20%減少した）」と、「解析士の推測・考察（例：スマホ版の導線変更が原因と考えられる）」が混ざってしまうと、読み手が誤った判断をするリスクがあります。客観的な事実と、主観を含む考察は明確に書き分ける必要があります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・1. 事実と考察を混ぜると、情報の信頼性が低下します。<br>・2. 事実の羅列だけでは「行動を促す」というレポートの目的を達成できません。考察（インサイト）こそが解析士の付加価値です。<br>・3. 事実（根拠）のない考察は、単なる思い込みや妄想になってしまいます。"
+    },
+    {
+        "ch": 8,
+        "q": "レポートを報告する際、事前準備としてもっとも適切なものを選びなさい。",
+        "a": [
+            "当日その場で初めてレポートを開き、即興で説明する",
+            "読み手がどのような関心（KPIや課題）を持っているかを事前に把握し、説明の優先順位を決めておく",
+            "レポートのページ順に、すべての文字と数値を省略せずに読み上げる練習だけをする",
+            "専門用語を連発して、自分が優秀な解析士であることをアピールする練習をする"
+        ],
+        "correct": 1,
+        "formula": "レポーティングを成功させるためには、報告相手（経営層、現場担当者など）が何を知りたいのか、どんな課題を抱えているのかを事前に想定し、相手の関心に合わせて話の構成や強調するポイントを準備しておくことが重要です。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 準備不足の報告は、要点がブレて時間を浪費する原因になります。<br>・2. すべてを同じ熱量で読み上げると、重要なポイントが埋もれてしまいます。<br>・3. 専門用語の連発は、読み手の理解を妨げるため不適切です。"
+    },
+    {
+        "ch": 8,
+        "q": "ある EC サイトのモバイル版で、多くのユーザーが商品をカートに入れたあとに購入を完了していないことがわかりました。この課題をレポートで指摘し、改善アクションを促したいと考えています。読み手の行動につながりやすい報告内容として、もっとも説得力があるものを選びなさい。",
+        "a": [
+            "カート投入後に離脱が発生しているため、改善の余地があると考えられる",
+            "カート投入後の決済ボタンが小さく、10人中3人が購入を断念している",
+            "競合他社のサイトと比較して、デザインが全体的に劣っている",
+            "ユーザビリティ向上のため、サイト全体のフルリニューアルを検討すべきだ"
+        ],
+        "correct": 1,
+        "formula": "抽象的な報告ではなく、「決済ボタンが小さい」という具体的な状況と、「10人中3人が断念」という定量的なデータを示すことで、読み手は課題の重要性を直感的に理解し、具体的な改善アクション（ボタンサイズの変更など）をイメージしやすくなります。<br>そのほかの選択肢が不適切な理由は以下のとおりです。<br>・0. 問題文の状況を繰り返しているだけで、原因や具体的な改善の方向性が示されていません。説得力に欠け、読み手の行動につながりづらい表現です。<br>・2. 「デザインが劣っている」は主観的な表現であり、根拠や定量的データがありません。具体的な改善点が見えにくいため、行動につながりにくいです。さらに課題の本質（購入フロー途中での離脱）に直結していません。<br>・3. いきなり「フルリニューアル」という大規模な提案をするのは、現実的な改善策として非効率で説得力に欠けます。さらに課題の本質（購入フロー途中での離脱）に直結していません。"
+    },
+
+    ];
+
+        const allQuestions = [...quizData];
+        let currentQuiz=[], currentIndex=0, score=0, correctFlags=[];
+        let examTimeLeft=3600, examTimerInterval=null, examMode='full', examStartTime=null;
+        let weakData={}, scoreHistory=[], selectedChapters=[], practiceCount=60;
+
+        function loadStorage(){
+            try { weakData = JSON.parse(localStorage.getItem('waca_weak') || '{}'); } catch(e){}
+            try { scoreHistory = JSON.parse(localStorage.getItem('waca_history') || '[]'); } catch(e){}
+        }
+
+        function saveWeak(){
+            localStorage.setItem('waca_weak', JSON.stringify(weakData));
+        }
+
+        function saveHistory(){
+            localStorage.setItem('waca_history', JSON.stringify(scoreHistory));
+        }
+
+        function hashQ(q){
+            return q.q.substring(0,20).replace(/\s/g,'');
+        }
+
+        // ★ナビゲーションバーの自動出し分けロジックを追加
+        function showScreen(name){
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            const s = document.getElementById('screen-' + name);
+            if(!s) return;
+            s.classList.add('active');
+            
+            const n = document.getElementById('nav-' + name);
+            if(n) n.classList.add('active');
+            
+            // クイズを解いている画面('quiz')の時だけナビバーを非表示にする
+            const navBar = document.getElementById('appNavBar');
+            if(name === 'quiz') {
+                navBar.style.display = 'none';
+            } else {
+                navBar.style.display = 'flex';
+            }
+            
+            if(name === 'history') renderHistory();
+            if(name === 'weak') renderWeak();
+        }
+
+        function renderChapterGrid(containerId, onSelect){
+            document.getElementById(containerId).innerHTML = CHAPTERS.map(ch => `
+                <button class="ch-btn" id="${containerId}-ch${ch.id}" onclick="${onSelect}(${ch.id})">
+                    <div class="ch-label">${ch.label}</div>
+                </button>
+            `).join('');
+        }
+
+        function toggleChapter(id, prefix){
+            const idx = selectedChapters.indexOf(id);
+            if(idx === -1) selectedChapters.push(id); else selectedChapters.splice(idx, 1);
+            
+            document.querySelectorAll(`[id^="${prefix}-ch"]`).forEach(el => {
+                el.classList.toggle('selected', selectedChapters.includes(parseInt(el.id.replace(prefix + '-ch', ''))));
+            });
+        }
+
+        function togglePracticeChapter(id){ toggleChapter(id, 'practiceChapterGrid'); }
+
+        function selectAllChapters(){
+            selectedChapters = CHAPTERS.map(c => c.id);
+            document.querySelectorAll('[id^="practiceChapterGrid-ch"]').forEach(el => el.classList.add('selected'));
+        }
+
+        function clearChapters(){
+            selectedChapters = [];
+            document.querySelectorAll('.ch-btn').forEach(el => el.classList.remove('selected'));
+        }
+
+        function setPracticeCount(n){
+            practiceCount = n;
+            document.querySelectorAll('[id^="cnt-"]').forEach(b => { b.style.background = ''; b.style.color = ''; b.style.boxShadow = '0 4px 0 var(--border)'; });
+            const a = document.getElementById('cnt-' + n);
+            if(a){ a.style.background = 'var(--accent)'; a.style.color = '#fff'; a.style.boxShadow = '0 4px 0 #2e8b57'; }
+        }
+
+        function startExam(){
+            beginQuiz([...allQuestions].sort(() => Math.random() - .5).slice(0, 60), 3600, 'full');
+        }
+
+        function startChapterPracticeFromScreen(){
+            if(!selectedChapters.length){ alert('章を選択してください'); return; }
+            beginQuiz(allQuestions.filter(q => selectedChapters.includes(q.ch)).sort(() => Math.random() - .5).slice(0, practiceCount), 0, 'drill');
+        }
+
+        function startWeakPractice(){
+            const list = Object.values(weakData).map(w => w.q).filter(Boolean);
+            if(!list.length){ alert('苦手問題がまだ記録されていません。'); return; }
+            beginQuiz(list.sort(() => Math.random() - .5), 0, 'weak');
+        }
+
+        function beginQuiz(pool, timeLimit, mode){
+            currentQuiz = pool; currentIndex = 0; score = 0; correctFlags = [];
+            examMode = mode; examTimeLeft = timeLimit || 99999; examStartTime = Date.now();
+            clearInterval(examTimerInterval);
+            showScreen('quiz');
+            
+            if(timeLimit > 0){
+                examTimerInterval = setInterval(() => {
+                    examTimeLeft--;
+                    updateTimer();
+                    if(examTimeLeft <= 0) showResult();
+                }, 1000);
+                updateTimer();
+            } else {
+                document.getElementById('timerDisplay').textContent = '∞';
+            }
+            loadQuestion();
+        }
+
+        function updateTimer(){
+            const m = Math.floor(examTimeLeft / 60), s = examTimeLeft % 60;
+            const el = document.getElementById('timerDisplay');
+            el.textContent = `${m}:${s < 10 ? '0' + s : s}`;
+            el.classList.toggle('warning', examTimeLeft <= 300);
+        }
+
+        function loadQuestion(){
+            const q = currentQuiz[currentIndex];
+            document.getElementById('progressFill').style.width = (currentIndex / currentQuiz.length * 100) + '%';
+            document.getElementById('qCounter').textContent = `${currentIndex + 1} / ${currentQuiz.length}`;
+            document.getElementById('questionBox').textContent = q.q;
+            document.getElementById('feedbackBox').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+            
+            const area = document.getElementById('optionsArea');
+            area.innerHTML = '';
+            
+            q.a.forEach((ans, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.textContent = `${['1', '2', '3', '4'][i]}．${ans}`;
+                btn.onclick = () => checkAnswer(i);
+                area.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(idx){
+            const q = currentQuiz[currentIndex];
+            const isCorrect = idx === q.correct;
+            
+            document.querySelectorAll('.opt-btn').forEach((b, i) => {
+                b.disabled = true;
+                if(i === q.correct) b.classList.add('correct');
+                else if(i === idx && !isCorrect) b.classList.add('wrong');
+            });
+            
+            correctFlags.push(isCorrect);
+            
+            if(isCorrect){
+                score++;
+                showFlash('green');
+                if(navigator.vibrate) navigator.vibrate(50);
+            } else {
+                showFlash('red');
+                if(navigator.vibrate) navigator.vibrate([80, 40, 80]);
+                
+                const key = hashQ(q);
+                if(!weakData[key]) weakData[key] = { q, wrong_count: 0 };
+                weakData[key].wrong_count++;
+                saveWeak();
+            }
+            
+            // どのモード、正解・不正解に関わらず解説をストップさせて表示
+            const fb = document.getElementById('feedbackBox');
+            fb.className = 'feedback-box ' + (isCorrect ? 'correct' : 'wrong');
+            document.getElementById('feedbackEmoji').textContent = isCorrect ? '🎉' : '🧸';
+            
+            const titleEl = document.getElementById('feedbackTitle');
+            titleEl.className = 'feedback-title ' + (isCorrect ? 'c' : 'w');
+            titleEl.textContent = isCorrect ? 'GOOD JOB！' : 'OH NO！';
+            
+            document.getElementById('feedbackAnswer').textContent = isCorrect ? '大正解！すばらしいです！' : `正解は【${q.a[q.correct]}】だよ`;
+            
+            const formulaEl = document.getElementById('feedbackFormula');
+            if(q.formula){
+                formulaEl.innerHTML = '💡 ' + q.formula; 
+                formulaEl.style.display = 'block';
+            } else {
+                formulaEl.style.display = 'none';
+            }
+            
+            fb.style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'block';
+        
+        }
+
+        function nextQuestion(){
+            currentIndex++;
+            if(currentIndex < currentQuiz.length) loadQuestion(); else showResult();
+        }
+
+        function stopQuiz(){
+            clearInterval(examTimerInterval);
+            showScreen('home');
+        }
+
+        function showResult(){
+            clearInterval(examTimerInterval);
+            const total = currentQuiz.length;
+            const rate = Math.round(score / total * 100);
+            const elapsed = Math.round((Date.now() - examStartTime) / 1000);
+            const em = Math.floor(elapsed/60), es = elapsed%60;
+            const timeStr = `${em}:${es < 10 ? '0' + es : es}`;
+            
+            scoreHistory.unshift({ rate, score, total, mode: examMode, date: new Date().toLocaleDateString('ja-JP'), time: timeStr });
+            if(scoreHistory.length > 20) scoreHistory.pop();
+            saveHistory();
+            
+            let rankClass, rankLabel, comment;
+            if(rate >= 80){ rankClass='s'; rankLabel='S RANK'; comment='天才かも！？本番も余裕でクリアできそう！🏆'; }
+            else if(rate >= 70){ rankClass='a'; rankLabel='A RANK'; comment='すごい！合格ラインまであともう一息！💪'; }
+            else if(rate >= 60){ rankClass='b'; rankLabel='B RANK'; comment='ナイスファイト！まちがえたところを復習しよう📚'; }
+            else{ rankClass='c'; rankLabel='C RANK'; comment='のびしろがいっぱい！次はもっといけるよ🔄'; }
+            
+            const scoreEl = document.getElementById('resultScore');
+            scoreEl.className = 'result-score ' + rankClass;
+            scoreEl.textContent = rate + '%';
+            
+            const badgeEl = document.getElementById('rankBadge');
+            badgeEl.className = 'rank-badge rank-' + rankClass;
+            badgeEl.textContent = rankLabel;
+            
+            document.getElementById('resultComment').textContent = comment;
+            document.getElementById('statCorrect').textContent = score;
+            document.getElementById('statCorrect').style.color = 'var(--success)';
+            document.getElementById('statWrong').textContent = total - score;
+            document.getElementById('statWrong').style.color = 'var(--danger)';
+            document.getElementById('statTime').textContent = timeStr;
+            
+            document.getElementById('retryWeakBtn').style.display = Object.keys(weakData).length > 0 ? 'block' : 'none';
+            
+            if(rate >= 80) launchConfetti();
+            drawChapterChart();
+            showScreen('result');
+            
+            document.querySelector('.nav-btn.active')?.classList.remove('active');
+        }
+
+        function drawChapterChart(){
+            const stats = {};
+            CHAPTERS.forEach(ch => { stats[ch.id] = { correct: 0, total: 0, label: ch.label }; });
+            
+            currentQuiz.forEach((q, i) => {
+                if(!q.ch || !stats[q.ch]) return;
+                stats[q.ch].total++;
+                if(correctFlags[i]) stats[q.ch].correct++;
+            });
+            
+            const chs = CHAPTERS.filter(ch => stats[ch.id].total > 0);
+            const wrap = document.getElementById('chapterChartWrap');
+            if(!chs.length){ wrap.style.display = 'none'; return; }
+            wrap.style.display = 'block';
+            
+            const canvas = document.getElementById('chapterChart');
+            const W = canvas.parentElement.offsetWidth - 32;
+            canvas.width = W; canvas.height = 160;
+            const ctx = canvas.getContext('2d');
+            const barW = (W - 20) / chs.length - 6;
+            
+            ctx.clearRect(0, 0, W, 160);
+            ctx.font = '800 12px M PLUS Rounded 1c'; 
+            
+            chs.forEach((ch, i) => {
+                const s = stats[ch.id];
+                const ratio = s.total > 0 ? s.correct / s.total : 0;
+                const h = Math.max(ratio * 100, 4);
+                const x = 10 + i * (barW + 6), y = 120 - h;
+                
+                ctx.fillStyle = ratio >= .8 ? 'var(--accent)' : ratio >= .6 ? 'var(--gold)' : 'var(--accent3)';
+                ctx.beginPath(); ctx.roundRect(x, y, barW, h, 6); ctx.fill();
+                
+                ctx.fillStyle = 'var(--text2)';
+                ctx.fillText(ch.label, x, 138);
+                
+                ctx.fillStyle = ratio >= .8 ? 'var(--accent)' : 'var(--text)';
+                ctx.fillText(Math.round(ratio * 100) + '%', x, y - 6);
+            });
+        }
+
+        function launchConfetti(){
+            const wrap = document.getElementById('confettiWrap');
+            wrap.innerHTML = '';
+            const colors = ['#3cb371', '#66cdaa', '#ffa07a', '#ffb830', '#ff6b6b'];
+            for(let i=0; i<80; i++){
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.style.cssText = `
+                    left: ${Math.random() * 100}%;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    width: ${8 + Math.random() * 6}px;
+                    height: ${8 + Math.random() * 6}px;
+                    border-radius: 50%;
+                    animation-duration: ${1.5 + Math.random() * 2}s;
+                    animation-delay: ${Math.random() * .5}s;
+                `;
+                wrap.appendChild(el);
+                setTimeout(() => el.remove(), 3500);
+            }
+        }
+
+        function showFlash(color){
+            const el = document.getElementById('flash');
+            el.className = 'flash ' + color + ' show';
+            setTimeout(() => el.className = 'flash', 250);
+        }
+
+        function renderWeak(){
+            const keys = Object.keys(weakData);
+            document.getElementById('weakTotalCount').textContent = keys.length + '問';
+            const list = document.getElementById('weakList');
+            
+            if(!keys.length){
+                list.innerHTML = '<div class="no-data">まだ苦手問題はありません🎉<br>間違えた問題はここにコレクションされるよ</div>';
+                return;
+            }
+            
+            list.innerHTML = keys.sort((a,b) => weakData[b].wrong_count - weakData[a].wrong_count).slice(0,30).map(k => {
+                const w = weakData[k];
+                if(!w.q) return '';
+                return `
+                    <div class="weak-item">
+                        <div class="weak-q">${w.q.q.length > 60 ? w.q.q.substring(0, 60) + '…' : w.q.q}</div>
+                        <div class="weak-ans">✓ ${w.q.a[w.q.correct]}</div>
+                        <div class="weak-wrong-count">❌ ここで ${w.wrong_count}回 つまずいたよ</div>
+                    </div>
+                `;
+            }).join('');
+            
+            const homeCard = document.getElementById('weak-quick-card');
+            if(homeCard) homeCard.style.display = 'block';
+            
+            const sub = document.getElementById('weak-quick-sub');
+            if(sub) sub.textContent = `${keys.length}問の苦手問題が集まっています`;
+        }
+
+        function clearWeak(){
+            weakData = {}; saveWeak(); renderWeak();
+            document.getElementById('weak-quick-card').style.display = 'none';
+        }
+
+        function renderHistory(){
+            const list = document.getElementById('historyList');
+            if(!scoreHistory.length){
+                list.innerHTML = '<div class="no-data">まだデータがありません。<br>クイズを解いて記録をのばそう！</div>';
+                drawEmptyChart(); return;
+            }
+            
+            const modeLabel = { full: '模擬試験', chapter: '章別練習', practice: '練習', drill: '解説ルーム', weak: '苦手特訓' };
+            const rankEmoji = r => r >= 80 ? '🥇' : r >= 70 ? '🥈' : r >= 60 ? '🥉' : '🐾';
+            
+            list.innerHTML = scoreHistory.map(h => `
+                <div class="history-item">
+                    <div class="history-rank">${rankEmoji(h.rate)}</div>
+                    <div>
+                        <div class="history-score">${h.rate}%</div>
+                        <div class="history-mode">${modeLabel[h.mode] || h.mode} | ${h.score}/${h.total}問</div>
+                    </div>
+                    <div class="history-date">${h.date}<br>${h.time || ''}</div>
+                </div>
+            `).join('');
+            drawHistoryChart();
+        }
+
+        function drawHistoryChart(){
+            const canvas = document.getElementById('historyCanvas');
+            const W = document.getElementById('chartArea').offsetWidth || 320, H = 120;
+            canvas.width = W; canvas.height = H;
+            const ctx = canvas.getContext('2d');
+            const data = scoreHistory.slice(0,10).reverse().map(h => h.rate);
+            
+            if(data.length < 2){ drawEmptyChart(); return; }
+            ctx.clearRect(0, 0, W, H);
+            
+            // 文字が潰れないように左側の余白(padLeft)を広めに確保
+            const padTop = 15, padBottom = 15, padLeft = 35, padRight = 15;
+            const cW = W - padLeft - padRight;
+            const cH = H - padTop - padBottom;
+            const step = cW / (data.length - 1);
+            
+            // 背景の目盛り線と％の文字を描画
+            ctx.strokeStyle = 'rgba(0,0,0,0.04)'; ctx.lineWidth = 1;
+            [0, 25, 50, 70, 80, 100].forEach(v => {
+                const y = padTop + cH - (v / 100 * cH);
+                
+                // 横線を引く（文字と被らないようにpadLeftからスタート）
+                ctx.beginPath(); ctx.moveTo(padLeft, y); ctx.lineTo(W - padRight, y); ctx.stroke();
+                
+                // ％のテキスト（Fredokaフォントでパキッと右寄せ気味に配置）
+                ctx.fillStyle = 'var(--text2)'; 
+                ctx.font = '700 11px Fredoka';
+                ctx.textAlign = 'right';
+                ctx.fillText(v + '%', padLeft - 6, y + 4);
+            });
+            
+            // 70%の合格ボーダーライン（目立たせる点線）
+            ctx.strokeStyle = 'var(--accent3)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+            const y70 = padTop + cH - (70 / 100 * cH);
+            ctx.beginPath(); ctx.moveTo(padLeft, y70); ctx.lineTo(W - padRight, y70); ctx.stroke();
+            ctx.setLineDash([]); // 点線設定をリセット
+            
+            // 折れ線グラフの下側の塗りつぶしグラデーション
+            const grad = ctx.createLinearGradient(0, padTop, 0, H - padBottom);
+            grad.addColorStop(0, 'rgba(60, 179, 113, 0.15)'); grad.addColorStop(1, 'rgba(60, 179, 113, 0)');
+            ctx.fillStyle = grad; ctx.beginPath(); ctx.moveTo(padLeft, padTop + cH);
+            data.forEach((v, i) => ctx.lineTo(padLeft + i * step, padTop + cH - (v / 100 * cH)));
+            ctx.lineTo(padLeft + (data.length - 1) * step, padTop + cH); ctx.closePath(); ctx.fill();
+            
+            // メインの折れ線を描画
+            ctx.strokeStyle = 'var(--accent)'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.beginPath();
+            data.forEach((v, i) => { 
+                const x = padLeft + i * step, y = padTop + cH - (v / 100 * cH); 
+                i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); 
+            });
+            ctx.stroke();
+            
+            // 各データ点のまあるいポッチを描画
+            data.forEach((v, i) => {
+                const x = padLeft + i * step, y = padTop + cH - (v / 100 * cH);
+                ctx.fillStyle = v >= 80 ? 'var(--gold)' : v >= 70 ? 'var(--accent)' : 'var(--accent3)';
+                ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
+            });
+        }
+
+        function drawEmptyChart(){
+            const canvas = document.getElementById('historyCanvas');
+            canvas.width = document.getElementById('chartArea').offsetWidth || 320; canvas.height = 120;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = 'var(--text2)'; ctx.font = '700 12px M PLUS Rounded 1c'; ctx.textAlign = 'center';
+            ctx.fillText('データがあつまるとグラフになるよ', canvas.width / 2, 60);
+        }
+
+        function clearHistory(){
+            scoreHistory = []; saveHistory(); renderHistory();
+        }
+
+        function init(){
+            loadStorage();
+            renderChapterGrid('practiceChapterGrid', 'togglePracticeChapter');
+            
+            if(scoreHistory.length){
+                const best = Math.max(...scoreHistory.map(h => h.rate));
+                document.getElementById('best-score-area').innerHTML = `<div class="best-score">👑 RECORD BEST: ${best}%</div>`;
+            }
+            
+            const weakKeys = Object.keys(weakData);
+            const homeCard = document.getElementById('weak-quick-card');
+            homeCard.style.display = weakKeys.length > 0 ? 'block' : 'none';
+            
+            if(weakKeys.length) {
+                document.getElementById('weak-quick-sub').textContent = `${weakKeys.length}問のつまずきポイントをあつめました`;
+            }
+            setPracticeCount(60);
+        }
+
+        init();
+    </script>
+</body>
+</html>
